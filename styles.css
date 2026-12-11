@@ -28,7 +28,7 @@ h1, .h1 { margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -.5px; }
 h2 { margin: 0; }
 
 .screen > * { min-width: 0; }
-.screen { max-width: 480px; margin: 0 auto; min-height: 100vh; min-height: 100dvh; padding: calc(24px + env(safe-area-inset-top)) 18px calc(96px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 14px; }
+.screen { max-width: 480px; margin: 0 auto; min-height: 100vh; min-height: 100dvh; padding: calc(24px + env(safe-area-inset-top)) 18px calc(124px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 14px; }
 .row { display: flex; align-items: center; } .col { display: flex; flex-direction: column; }
 .between { justify-content: space-between; } .gap8 { gap: 8px; } .gap10 { gap: 10px; } .gap12 { gap: 12px; }
 .center { text-align: center; } .muted { color: var(--muted); } .small { font-size: 13px; } .big { font-size: 17px; }
@@ -68,7 +68,6 @@ h2 { margin: 0; }
 .day.t-avis { background: var(--avis-tint); color: var(--avis-ink); }
 .day.t-nosotros { background: var(--nos-tint); color: var(--nos-ink); }
 .day.t-yayos .pill.yayos-tint, .day.t-avis .pill.avis-tint, .day.t-nosotros .pill.free { background: transparent; padding-left: 0; }
-.day.t-yayos .split .pill.free, .day.t-avis .split .pill.free { background: color-mix(in srgb, var(--card) 70%, transparent); padding-left: 8px; }
 .day.t-yayos .split .pill.yayos-tint, .day.t-avis .split .pill.avis-tint { padding-left: 0; }
 .day.missing { outline: 2px dashed var(--warn-line); outline-offset: -2px; }
 .day.today { outline: 2px solid var(--ink); outline-offset: -2px; }
@@ -170,16 +169,16 @@ h2 { margin: 0; }
 .hero { border-radius: 26px; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
 .hero.free { background: var(--nos-tint); color: var(--nos-ink); }
 .hero-tag { font-size: 12px; font-weight: 800; letter-spacing: .7px; text-transform: uppercase; opacity: .8; }
-.hero-big { font-size: 26px; font-weight: 800; line-height: 1.15; letter-spacing: -.4px; }
-.hero-sub { font-size: 14px; font-weight: 600; opacity: .85; }
+.hero-big { font-size: 22px; font-weight: 800; line-height: 1.15; letter-spacing: -.4px; }
 .day.m-yayos { background: var(--yayos); color: #fff; } .day.m-avis { background: var(--avis); color: #fff; }
 .day.m-yayos .date, .day.m-avis .date { color: #fff; }
 .day.today.m-yayos .date, .day.today.m-avis .date { background: rgba(255,255,255,.25); color: #fff; }
 .day.m-yayos .pill, .day.m-avis .pill { background: transparent; color: #fff; padding-left: 0; }
 .day.m-yayos .avatar, .day.m-avis .avatar { background: #fff; color: #1C1B1A; }
-.day.m-yayos .split .pill.free, .day.m-avis .split .pill.free { background: rgba(255,255,255,.22); padding-left: 8px; }
-.day.m-yayos .split .pill.free .avatar, .day.m-avis .split .pill.free .avatar { background: rgba(255,255,255,.6); }
 .day.plain { background: var(--card); }
-.split.stack { flex-direction: column; gap: 4px; } .split.stack .pill { flex: none; font-size: 13px; padding: 6px 10px; }
-.day.m-yayos .split.stack .pill.free, .day.m-avis .split.stack .pill.free { padding-left: 8px; }
-.day.ro .split.stack .pill:first-child { padding-left: 0; background: transparent; }
+/* Los padres siempre en lila, también dentro de una tarjeta de color */
+.day .split .pill.free { background: var(--nos-tint); color: var(--nos-ink); padding-left: 8px; }
+.day .split .pill.free .avatar { background: var(--nos); color: #fff; }
+.hola { font-weight: 600; color: var(--muted); }
+.hello .h1 { font-size: 24px; white-space: nowrap; }
+.day.ro .split .pill:first-child { flex: 1; } .day.ro .split .pill:last-child { flex: none; }

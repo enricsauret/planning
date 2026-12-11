@@ -5,7 +5,7 @@ import type { DayPlan, GrandWeek, Person, Who } from "../../core/types.js";
 import { today, weekDays, shortDay, longDay, dayNum, mondayOf, weekday } from "../../core/dates.js";
 import { KIDS, COUPLE, otherKid, initial } from "../../core/family.js";
 import { WeekHeader } from "../../ui/week-header.js";
-import { Check, House } from "../../ui/icons.js";
+import { Check } from "../../ui/icons.js";
 
 export function Abuelos({ me, start, onWeek, onLogout }: { me: Person; start: string; onWeek: (s: string) => void; onLogout: () => void }) {
   const [week, setWeek] = useState<GrandWeek | null>(null);
@@ -35,7 +35,7 @@ export function Abuelos({ me, start, onWeek, onLogout }: { me: Person; start: st
     <main class="screen">
       <div class="row gap12 hello">
         <span class={`avatar lg ${role}-bg`}>{initial(me.name)}</span>
-        <div><div class="muted">Hola,</div><div class="h1">{me.name}</div></div>
+        <div class="h1"><span class="hola">Hola,</span> {me.name}</div>
       </div>
 
       {showToday && <Hero plan={todayPlan} role={role} day={t} />}
@@ -51,7 +51,7 @@ export function Abuelos({ me, start, onWeek, onLogout }: { me: Person; start: st
 
       <div class="bottom">
         {pub && week && (week.seenByMe ? (
-          <div class="btn-done big"><Check size={22} />Visto · ya lo saben</div>
+          <div class="btn-done big"><Check size={22} />Visto - Ya lo saben</div>
         ) : (
           <button class={`btn-role big ${role}-bg`} disabled={busy} onClick={markSeen}><Check size={22} />Visto, cuenta conmigo</button>
         ))}
@@ -64,33 +64,23 @@ export function Abuelos({ me, start, onWeek, onLogout }: { me: Person; start: st
 // Lo de hoy en grande, con el color de quien los recoge (macizo si sois vosotros)
 function Hero({ plan, role, day }: { plan?: DayPlan; role: "yayos" | "avis"; day: string }) {
   const who: Who | null = plan?.who ?? null;
-  const mine = who === role;
-  const cls = mine ? `${role}-bg` : who && who !== "nosotros" ? `${who}-tint` : "free";
-  const who2 = who === "yayos" ? "los yayos" : "els avis";
-  const verb = mine ? "Recogéis" : "Recogen";
-  const what = plan ? (plan.kids === "both" ? "a los dos" : `a ${KIDS[plan.kids]}; ${otherKid(plan.kids)}, con sus padres`) : "";
+  const cls = who === role ? `${role}-bg` : who && who !== "nosotros" ? `${who}-tint` : "free";
   return (
     <section class={`hero ${cls}`}>
       <div class="hero-tag">Hoy · {longDay(day)} {dayNum(day)}</div>
-      {who && who !== "nosotros" ? (
-        <>
-          <div class="hero-big">{mine ? "Hoy vais vosotros" : `Hoy van ${who2}`}</div>
-          <div class="hero-sub">{verb} {what}</div>
-        </>
-      ) : (
-        <div class="hero-big">{who === "nosotros" ? "Hoy los recogen sus padres" : "Hoy no hay nada planificado"}</div>
-      )}
+      <div class="hero-big">{plan && who ? `${whoName(who, role)} - ${whatText(plan, who === role)}` : "Sin planificar"}</div>
     </section>
   );
 }
+
+const whoName = (who: Who, role: string) => (who === role ? "Vosotros" : who === "nosotros" ? "Padres" : COUPLE[who].name);
+const whatText = (plan: DayPlan, mine: boolean) => (plan.kids === "both" ? (mine ? "Recogéis a los dos" : "Recogen a los dos") : KIDS[plan.kids]);
 
 // Una tarjeta de día, de solo lectura (como la de los padres): macizo si os toca a vosotros, tono suave si toca a otros
 function GDay({ day, plan, role, isToday }: { day: string; plan?: DayPlan; role: "yayos" | "avis"; isToday: boolean }) {
   const who = plan?.who ?? null;
   const mine = who === role;
   const cls = !who ? "missing" : mine ? `m-${who}` : `t-${who}`;
-  const verb = mine ? "recogéis" : "recogen";
-  const name = who && who !== "nosotros" ? (mine ? "Vosotros" : COUPLE[who].name) : "";
   return (
     <div class={`day ro ${cls}${isToday ? " today" : ""}${!who ? " plain" : ""}`}>
       <span class="date">
@@ -101,13 +91,13 @@ function GDay({ day, plan, role, isToday }: { day: string; plan?: DayPlan; role:
         {!plan || !who ? (
           <span class="pill none-pill"><span class="avatar sm grey-bg">?</span><b>Sin planificar</b></span>
         ) : who === "nosotros" ? (
-          <span class="pill free"><House />Los recogen sus padres</span>
+          <span class="pill free"><span class="avatar sm nosotros-bg">P</span><b>Padres</b><span class="small">- Recogen a los dos</span></span>
         ) : plan.kids === "both" ? (
-          <span class={`pill ${who}-tint`}><span class={`avatar sm ${who}-bg`}>{COUPLE[who].ini}</span><b>{name}</b><span class="small">{verb} a los dos</span></span>
+          <span class={`pill ${who}-tint`}><span class={`avatar sm ${who}-bg`}>{COUPLE[who].ini}</span><b>{whoName(who, role)}</b><span class="small">- {whatText(plan, mine)}</span></span>
         ) : (
-          <span class="split stack">
-            <span class={`pill ${who}-tint`}><span class={`avatar sm ${who}-bg`}>{COUPLE[who].ini}</span><b>{name}</b><span class="small">{verb} a {KIDS[plan.kids]}</span></span>
-            <span class="pill free"><span class="avatar sm nosotros-bg">P</span><b>Padres</b><span class="small">recogen a {otherKid(plan.kids)}</span></span>
+          <span class="split">
+            <span class={`pill ${who}-tint`}><span class={`avatar sm ${who}-bg`}>{COUPLE[who].ini}</span><b>{whoName(who, role)} - {KIDS[plan.kids]}</b></span>
+            <span class="pill free"><span class="avatar sm nosotros-bg">P</span><b>Padres - {otherKid(plan.kids)}</b></span>
           </span>
         )}
       </span>
