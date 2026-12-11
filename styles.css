@@ -225,7 +225,7 @@ h2 { margin: 0; }
 /* Hoy: marco grueso por fuera y cuadro de fecha bien marcado */
 .day.today { outline: 3px solid var(--ink); outline-offset: 2px; }
 .day.today.missing { outline: 3px dashed var(--warn-line); }
-.day.today .date, .day.ro.today .date { background: var(--ink); color: var(--bg); box-shadow: 0 0 0 3px color-mix(in srgb, var(--bg) 85%, transparent); }
+.day.today .date, .day.ro.today .date { background: var(--ink); color: var(--bg); }
 /* Días con dos etiquetas: icono del mismo tamaño que en el resto */
 .day.ro .split .avatar.sm { width: 26px; height: 26px; font-size: 12px; }
 .day.ro .split .pill { padding: 8px 6px; gap: 4px; }
