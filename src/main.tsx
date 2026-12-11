@@ -61,8 +61,8 @@ function App() {
       : <Login onIn={(p) => { setMe(p); setLocked(false); }} />;
   } else {
     screen = me.role === "padres"
-      ? <Padres me={me} start={start} onWeek={changeWeek} onLogout={logout} />
-      : <Abuelos me={me} start={start} onWeek={changeWeek} />;
+      ? <Padres key={me.id} me={me} start={start} onWeek={changeWeek} onLogout={logout} />
+      : <Abuelos key={me.id} me={me} start={start} onWeek={changeWeek} />;
   }
   return (
     <>
