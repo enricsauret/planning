@@ -12,7 +12,7 @@ const GROUPS: { role: Person["role"]; title: string }[] = [
 // Vibración muy corta al pulsar (si el móvil la permite)
 const tap = () => { try { navigator.vibrate?.(8); } catch { /* nada */ } };
 
-// Con `lockedFor` solo pide el PIN de esa persona (bloqueo al abrir o tras una hora en segundo plano).
+// Con `lockedFor` empieza pidiendo el PIN de esa persona (bloqueo al abrir o tras una hora en segundo plano); «Volver» deja elegir a otra.
 export function Login({ onIn, lockedFor }: { onIn: (p: Person) => void; lockedFor?: Person }) {
   const [people, setPeople] = useState<Person[] | null>(null);
   const [error, setError] = useState("");
@@ -21,7 +21,6 @@ export function Login({ onIn, lockedFor }: { onIn: (p: Person) => void; lockedFo
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    if (lockedFor) return;
     get<{ people: Person[] }>("/api/auth?a=people").then((j) => setPeople(j.people)).catch(() => setError("No se puede conectar. Prueba otra vez en un rato."));
   }, []);
 
@@ -85,7 +84,7 @@ export function Login({ onIn, lockedFor }: { onIn: (p: Person) => void; lockedFo
       <p class="msg-error center" role="alert">{error}</p>
       <div class="keypad">
         {["1", "2", "3", "4", "5", "6", "7", "8", "9"].map((n) => <button key={n} class="key" onClick={() => { tap(); press(n); }}>{n}</button>)}
-        {lockedFor ? <span /> : <button class="key ghost small" onClick={() => setWho(null)}>Volver</button>}
+        <button class="key ghost small" onClick={() => setWho(null)}>Volver</button>
         <button class="key" onClick={() => { tap(); press("0"); }}>0</button>
         <button class="key ghost" aria-label="Borrar" onClick={() => { tap(); setPin(pin.slice(0, -1)); }}><Backspace /></button>
       </div>
