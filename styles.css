@@ -243,3 +243,7 @@ h2 { margin: 0; }
   .day.ro:not(.edit).t-avis, .hero.avis-tint { background: color-mix(in srgb, var(--avis) 34%, var(--bg)); }
   .day.ro:not(.edit).t-nosotros, .hero.nosotros-hero { background: color-mix(in srgb, var(--nos) 34%, var(--bg)); }
 }
+/* Hoy: borde por dentro (sin hueco claro ni invadir a las tarjetas vecinas) */
+.days { gap: 10px; }
+.day.today { outline: none; box-shadow: inset 0 0 0 3px var(--ink); }
+.day.today.missing { box-shadow: none; outline: 3px dashed var(--warn-line); outline-offset: -3px; }
