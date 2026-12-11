@@ -3,7 +3,7 @@ import { useCallback, useEffect, useState } from "preact/hooks";
 import { get, post } from "../../core/api.js";
 import type { DayPlan, GrandWeek, Person, Who } from "../../core/types.js";
 import { today, weekDays, shortDay, longDay, dayNum, mondayOf, weekday } from "../../core/dates.js";
-import { KIDS, COUPLE, otherKid, initial } from "../../core/family.js";
+import { KIDS, COUPLE, initial } from "../../core/family.js";
 import { WeekHeader } from "../../ui/week-header.js";
 import { Check } from "../../ui/icons.js";
 
@@ -94,10 +94,7 @@ function GDay({ day, plan, role, isToday }: { day: string; plan?: DayPlan; role:
         ) : plan.kids === "both" ? (
           <span class={`pill ${who}-tint`}><span class={`avatar sm ${who}-bg`}>{COUPLE[who].ini}</span><span class="ptxt"><b>{whoName(who, role)}</b> - {whatText(plan, mine)}</span></span>
         ) : (
-          <span class="split">
-            <span class={`pill ${who}-tint`}><span class={`avatar sm ${who}-bg`}>{COUPLE[who].ini}</span><span class="ptxt"><b>{whoName(who, role)}</b> - {KIDS[plan.kids]}</span></span>
-            <span class="pill free"><span class="avatar sm nosotros-bg">P</span><span class="ptxt"><b>Padres</b> - {otherKid(plan.kids)}</span></span>
-          </span>
+          <span class={`pill ${who}-tint`}><span class={`avatar sm ${who}-bg`}>{COUPLE[who].ini}</span><span class="ptxt"><b>{whoName(who, role)}</b> - {KIDS[plan.kids]}</span></span>
         )}
       </span>
     </div>

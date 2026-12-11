@@ -99,10 +99,7 @@ function DayRow({ day, plan, isToday, onClick }: { day: string; plan?: DayPlan; 
         ) : plan!.kids === "both" ? (
           <span class={`pill ${plan!.who}-tint`}><span class={`avatar sm ${plan!.who}-bg`}>{COUPLE[plan!.who!].ini}</span><span class="ptxt"><b>{COUPLE[plan!.who!].name}</b> - Recogen a los dos</span></span>
         ) : (
-          <span class="split">
-            <span class={`pill ${plan!.who}-tint`}><span class={`avatar sm ${plan!.who}-bg`}>{COUPLE[plan!.who!].ini}</span><span class="ptxt"><b>{COUPLE[plan!.who!].name}</b> - {kidsText(plan!.kids)}</span></span>
-            <span class="pill free"><span class="avatar sm nosotros-bg">N</span><span class="ptxt"><b>Nosotros</b> - {otherKid(plan!.kids)}</span></span>
-          </span>
+          <span class={`pill ${plan!.who}-tint`}><span class={`avatar sm ${plan!.who}-bg`}>{COUPLE[plan!.who!].ini}</span><span class="ptxt"><b>{COUPLE[plan!.who!].name}</b> - {kidsText(plan!.kids)}</span></span>
         )}
       </span>
     </button>
