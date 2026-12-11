@@ -9,6 +9,9 @@ const GROUPS: { role: Person["role"]; title: string }[] = [
   { role: "yayos", title: "Yayos" }, { role: "avis", title: "Avis" }, { role: "padres", title: "Padres" },
 ];
 
+// Vibración muy corta al pulsar (si el móvil la permite)
+const tap = () => { try { navigator.vibrate?.(8); } catch { /* nada */ } };
+
 export function Login({ onIn }: { onIn: (p: Person) => void }) {
   const [people, setPeople] = useState<Person[] | null>(null);
   const [error, setError] = useState("");
@@ -79,10 +82,10 @@ export function Login({ onIn }: { onIn: (p: Person) => void }) {
       </div>
       <p class="msg-error center" role="alert">{error}</p>
       <div class="keypad">
-        {["1", "2", "3", "4", "5", "6", "7", "8", "9"].map((n) => <button key={n} class="key" onClick={() => press(n)}>{n}</button>)}
+        {["1", "2", "3", "4", "5", "6", "7", "8", "9"].map((n) => <button key={n} class="key" onClick={() => { tap(); press(n); }}>{n}</button>)}
         <button class="key ghost small" onClick={() => setWho(null)}>Volver</button>
-        <button class="key" onClick={() => press("0")}>0</button>
-        <button class="key ghost" aria-label="Borrar" onClick={() => setPin(pin.slice(0, -1))}><Backspace /></button>
+        <button class="key" onClick={() => { tap(); press("0"); }}>0</button>
+        <button class="key ghost" aria-label="Borrar" onClick={() => { tap(); setPin(pin.slice(0, -1)); }}><Backspace /></button>
       </div>
       <p class="muted center">¿No te acuerdas? Pídenos el PIN</p>
     </main>

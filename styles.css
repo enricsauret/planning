@@ -192,3 +192,13 @@ h2 { margin: 0; }
 .day.ro .split .pill { font-size: 13px; padding: 8px 6px; gap: 5px; }
 .day.ro .split .avatar.sm { width: 22px; height: 22px; font-size: 11px; }
 .day.ro.edit { cursor: pointer; }
+
+/* Efecto al pulsar */
+.key, .who-btn, .round, .btn-dark, .btn-main, .btn-role, .pill-btn, .choice, .option, .day.edit { transition: transform .08s ease, background-color .12s ease, opacity .12s ease; }
+.key:active { transform: scale(.9); background: var(--line); }
+.key.ghost:active { background: var(--soft); }
+.who-btn:active, .choice:active, .option:active { transform: scale(.97); background: var(--soft); }
+.round:active, .pill-btn:active { transform: scale(.92); }
+.btn-dark:active, .btn-main:active, .btn-role:active { transform: scale(.98); opacity: .85; }
+.day.edit:active { transform: scale(.985); opacity: .85; }
+@media (prefers-reduced-motion: reduce) { .key:active, .who-btn:active, .round:active, .day.edit:active { transform: none; } }
