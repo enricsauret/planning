@@ -4,6 +4,7 @@
 import { build } from "esbuild";
 import { rm, mkdir, cp, readFile, writeFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
+import JavaScriptObfuscator from "javascript-obfuscator";
 
 const DEV = process.argv.includes("--dev");
 const OUT = "dist";
@@ -35,7 +36,33 @@ const app = res.outputFiles[0].contents;
 const css = await readFile("styles.css");
 const VERSION = createHash("sha256").update(app).update(css).digest("hex").slice(0, 10);
 
-await writeFile(`${OUT}/app.js`, app);
+// Ofuscación de nivel medio (como en la app del ascensor): textos cifrados, flujo de control enredado y código señuelo.
+// La versión se calcula antes, sobre el código sin ofuscar, para que sea estable.
+let appOut = app;
+if (!DEV) {
+  appOut = JavaScriptObfuscator.obfuscate(Buffer.from(app).toString("utf8"), {
+    compact: true,
+    target: "browser",
+    identifierNamesGenerator: "hexadecimal",
+    renameGlobals: false,
+    controlFlowFlattening: true,
+    controlFlowFlatteningThreshold: 0.5,
+    deadCodeInjection: true,
+    deadCodeInjectionThreshold: 0.2,
+    stringArray: true,
+    stringArrayEncoding: ["base64"],
+    stringArrayThreshold: 0.75,
+    stringArrayRotate: true,
+    stringArrayShuffle: true,
+    splitStrings: true,
+    splitStringsChunkLength: 8,
+    transformObjectKeys: false,
+    selfDefending: false,
+    debugProtection: false,
+    unicodeEscapeSequence: false,
+  }).getObfuscatedCode();
+}
+await writeFile(`${OUT}/app.js`, appOut);
 await writeFile(`${OUT}/styles.css`, css);
 const html = (await readFile("index.html", "utf8")).replaceAll("__VERSION__", VERSION);
 await writeFile(`${OUT}/index.html`, html);
