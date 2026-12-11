@@ -191,3 +191,4 @@ h2 { margin: 0; }
 .day.ro .dnum { font-size: 21px; }
 .day.ro .split .pill { font-size: 13px; padding: 8px 6px; gap: 5px; }
 .day.ro .split .avatar.sm { width: 22px; height: 22px; font-size: 11px; }
+.day.ro.edit { cursor: pointer; }

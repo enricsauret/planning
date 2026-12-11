@@ -4,7 +4,7 @@ import type { DayPlan, Kids, Person, Who } from "../../core/types.js";
 import { today, weekDays, shortDay, longDay, dayNum, monthName } from "../../core/dates.js";
 import { COUPLE, KIDS, kidsText, otherKid, initial } from "../../core/family.js";
 import { WeekHeader } from "../../ui/week-header.js";
-import { Bell, Check, House, Pencil } from "../../ui/icons.js";
+import { Bell, Check, Pencil } from "../../ui/icons.js";
 import { usePadres } from "./padres.vm.js";
 
 export function Padres({ start, onWeek, onLogout }: { me: Person; start: string; onWeek: (s: string) => void; onLogout: () => void }) {
@@ -85,7 +85,7 @@ const joinNames = (n: string[]) => (n.length <= 1 ? n.join("") : `${n.slice(0, -
 function DayRow({ day, plan, isToday, onClick }: { day: string; plan?: DayPlan; isToday: boolean; onClick: () => void }) {
   const unassigned = !plan || !plan.who;
   return (
-    <button class={`day${unassigned ? " missing" : ` t-${plan!.who}`}${isToday ? " today" : ""}`} onClick={onClick}
+    <button class={`day ro edit${unassigned ? " missing" : ` t-${plan!.who}`}${isToday ? " today" : ""}`} onClick={onClick}
       aria-label={`${longDay(day)} ${dayNum(day)}: editar`}>
       <span class="date">
         <span class="dname">{isToday ? "Hoy" : shortDay(day)}</span>
@@ -93,15 +93,15 @@ function DayRow({ day, plan, isToday, onClick }: { day: string; plan?: DayPlan; 
       </span>
       <span class="slot">
         {unassigned ? (
-          <span class="pill none-pill"><span class="avatar sm grey-bg">?</span><b>Sin asignar</b><span class="small">falta decidir</span></span>
+          <span class="pill none-pill"><span class="avatar sm grey-bg">?</span><span class="ptxt"><b>Sin asignar</b> - Falta decidir</span></span>
         ) : plan!.who === "nosotros" ? (
-          <span class="pill free"><House />Libre: vamos nosotros</span>
+          <span class="pill free"><span class="avatar sm nosotros-bg">N</span><span class="ptxt"><b>Nosotros</b> - Recogemos a los dos</span></span>
         ) : plan!.kids === "both" ? (
-          <span class={`pill ${plan!.who}-tint`}><span class={`avatar sm ${plan!.who}-bg`}>{COUPLE[plan!.who!].ini}</span><b>{COUPLE[plan!.who!].name}</b><span class="small">recogen a los dos</span></span>
+          <span class={`pill ${plan!.who}-tint`}><span class={`avatar sm ${plan!.who}-bg`}>{COUPLE[plan!.who!].ini}</span><span class="ptxt"><b>{COUPLE[plan!.who!].name}</b> - Recogen a los dos</span></span>
         ) : (
           <span class="split">
-            <span class={`pill ${plan!.who}-tint`}><span class={`avatar sm ${plan!.who}-bg`}>{COUPLE[plan!.who!].ini}</span><b>{COUPLE[plan!.who!].name} · {kidsText(plan!.kids)}</b></span>
-            <span class="pill free"><span class="avatar sm nosotros-bg">N</span><b>Nosotros · {otherKid(plan!.kids)}</b></span>
+            <span class={`pill ${plan!.who}-tint`}><span class={`avatar sm ${plan!.who}-bg`}>{COUPLE[plan!.who!].ini}</span><b>{COUPLE[plan!.who!].name} - {kidsText(plan!.kids)}</b></span>
+            <span class="pill free"><span class="avatar sm nosotros-bg">N</span><b>Nosotros - {otherKid(plan!.kids)}</b></span>
           </span>
         )}
       </span>
