@@ -237,3 +237,9 @@ h2 { margin: 0; }
 .day.ro .split .pill { padding: 8px 5px; gap: 4px; }
 .day.ro .split .ptxt { white-space: nowrap; }
 .day.ro .avatar.sm { width: 24px; height: 24px; font-size: 12px; }
+/* Modo claro, yayos y avis: tono medio para las tarjetas de los demás (ni pleno ni casi blanco) */
+@media (prefers-color-scheme: light) {
+  .day.ro:not(.edit).t-yayos, .hero.yayos-tint { background: color-mix(in srgb, var(--yayos) 34%, var(--bg)); }
+  .day.ro:not(.edit).t-avis, .hero.avis-tint { background: color-mix(in srgb, var(--avis) 34%, var(--bg)); }
+  .day.ro:not(.edit).t-nosotros, .hero.nosotros-hero { background: color-mix(in srgb, var(--nos) 34%, var(--bg)); }
+}
