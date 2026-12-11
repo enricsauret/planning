@@ -39,7 +39,7 @@ function App() {
   }
 
   let screen;
-  if (me === undefined) screen = <main class="screen"><p class="muted center">Cargando…</p></main>;
+  if (me === undefined) screen = <main class="screen" />;
   else if (!me) {
     screen = offline
       ? <main class="screen"><p class="msg-error center">Sin conexión. Prueba otra vez en un rato.</p></main>

@@ -49,7 +49,6 @@ export function Login({ onIn }: { onIn: (p: Person) => void }) {
         <div class="brand" aria-hidden="true"><span class="sq avis-bg" /><span class="sq yayos-bg" /></div>
         <h1 class="center">¿Quién eres?</h1>
         {error && <p class="msg-error center">{error}</p>}
-        {!people && !error && <p class="muted center">Cargando…</p>}
         {people && GROUPS.map((g) => {
           const list = people.filter((p) => p.role === g.role);
           if (!list.length) return null;

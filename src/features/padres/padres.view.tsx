@@ -19,7 +19,6 @@ export function Padres({ start, onWeek, onLogout }: { me: Person; start: string;
     <main class="screen">
       <WeekHeader start={start} onChange={onWeek} />
       {error && <p class="msg-error">{error}</p>}
-      {!week && !error && <p class="muted">Cargando…</p>}
       {week && (
         <>
           {week.dirty ? (
