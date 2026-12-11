@@ -255,3 +255,7 @@ h2 { margin: 0; }
 .btn-role.avis-bg:active { background: var(--avis-tint); }
 .day .pill.none-pill { background: transparent; padding-left: 0; }
 .lock { position: fixed; inset: 0; z-index: 40; background: var(--bg); overflow-y: auto; }
+.nudges { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line, rgba(128,128,128,.25)); display: flex; flex-direction: column; gap: 10px; }
+.nudge-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.nudge-row .pill-btn { align-self: center; display: inline-flex; align-items: center; gap: 6px; }
+.pill-btn:disabled { opacity: .45; }

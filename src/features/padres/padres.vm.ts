@@ -48,5 +48,17 @@ export function usePadres(start: string) {
     }
   }
 
-  return { week, error, sending, saveDay, publish, reload: load };
+  // Avisa a quien falta (a una persona o a todas). Devuelve cuántos móviles han recibido el aviso.
+  async function nudge(id?: number): Promise<number> {
+    try {
+      const j = await post<{ sent: number }>("/api/plan?a=nudge", { start, id });
+      await load();
+      return j.sent;
+    } catch {
+      setError("No se ha podido avisar. Prueba otra vez.");
+      return 0;
+    }
+  }
+
+  return { week, error, sending, saveDay, publish, nudge };
 }
