@@ -41,7 +41,7 @@ export default async function handler(req, res) {
     if (req.method === "GET" && a === "week") {
       const start = req.query.start;
       if (!isDate(start) || weekday(start) !== 0) return fail(res, 400, "bad_week");
-      const [w] = await sql`select version, published, sent_at from weeks where week_start = ${start}`;
+      const [w] = await sql`select version, published from weeks where week_start = ${start}`;
       const version = w ? w.version : 0;
       const published = w && w.published ? w.published : null;
       if (isParent) {
@@ -64,7 +64,7 @@ export default async function handler(req, res) {
     if (a === "day") {
       if (!isParent) return fail(res, 403, "forbidden");
       const { day, kids } = b;
-      const w = b.who === null ? null : b.who;
+      const w = b.who;
       if (!isDate(day) || weekday(day) > 4) return fail(res, 400, "bad_day");
       if (w !== null && !WHO.includes(w)) return fail(res, 400, "bad_who");
       const k = w && w !== "nosotros" && KIDS.includes(kids) ? kids : "both";
@@ -79,6 +79,9 @@ export default async function handler(req, res) {
       const { start } = b;
       if (!isDate(start) || weekday(start) !== 0) return fail(res, 400, "bad_week");
       const snap = normalize(await draft(start), start);
+      // Sin cambios respecto a lo enviado: no se reenvía (evita avisar otra vez y borrar los «Visto» por un doble toque)
+      const [prev] = await sql`select version, published from weeks where week_start = ${start}`;
+      if (prev && prev.version > 0 && same(snap, normalize(prev.published, start))) return send(res, 200, { ok: true, version: prev.version });
       const [w] = await sql`
         insert into weeks (week_start, version, published, sent_at) values (${start}, 1, ${JSON.stringify(snap)}::jsonb, now())
         on conflict (week_start) do update set version = weeks.version + 1, published = excluded.published, sent_at = now()

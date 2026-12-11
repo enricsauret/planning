@@ -22,7 +22,7 @@ export default async function handler(req, res) {
       body: "Recordatorio del planning de la semana",
       url: "/",
       tag: `today-${today}`,
-    }));
+    }), 60 * 60 * 4); // si el móvil está apagado, como mucho hasta las 16:00
     return send(res, 200, { sent });
   } catch (e) {
     console.error("daily", e);

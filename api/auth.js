@@ -29,21 +29,21 @@ export default async function handler(req, res) {
       const { id, pin } = await body(req);
       if (!Number.isInteger(id) || typeof pin !== "string" || !/^[0-9]{4}$/.test(pin)) return fail(res, 400, "bad_pin");
       const sql = db();
-      const [p] = await sql`select id, name, role, failed, locked_until > now() as locked from people where id = ${id}`;
+      const [p] = await sql`select id, name, role, locked_until > now() as locked from people where id = ${id}`;
       if (!p) return fail(res, 400, "bad_pin");
       if (p.locked) return fail(res, 429, "locked");
       const [{ ok }] = await sql`select check_pin(${id}, ${pin}) as ok`;
       if (!ok) {
-        const fails = p.failed + 1;
-        if (fails >= MAX_FAILS) {
+        // Se suma en la base de datos (no a partir de lo leído) para que dos intentos a la vez cuenten los dos
+        const [{ failed }] = await sql`update people set failed = failed + 1 where id = ${id} returning failed`;
+        if (failed >= MAX_FAILS) {
           await sql`update people set failed = 0, locked_until = now() + make_interval(mins => ${LOCK_MIN}) where id = ${id}`;
           return fail(res, 429, "locked");
         }
-        await sql`update people set failed = ${fails} where id = ${id}`;
         return fail(res, 400, "bad_pin");
       }
       await sql`update people set failed = 0, locked_until = null where id = ${id}`;
-      await newSession(res, id);
+      await newSession(req, res, id);
       return send(res, 200, { me: { id: p.id, name: p.name, role: p.role } });
     }
     return fail(res, 404, "unknown");

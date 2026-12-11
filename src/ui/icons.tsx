@@ -7,8 +7,6 @@ export const Check = ({ size = 18 }: { size?: number }) =>
   <svg width={size} height={size} viewBox="0 0 24 24" stroke-width="2.6" {...S}><path d="M5 12l5 5 9-10" /></svg>;
 export const Bell = () =>
   <svg width="18" height="18" viewBox="0 0 24 24" stroke-width="2" {...S}><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" /><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" /></svg>;
-export const House = () =>
-  <svg width="18" height="18" viewBox="0 0 24 24" stroke-width="2" {...S}><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" /></svg>;
 export const Pencil = () =>
   <svg width="22" height="22" viewBox="0 0 24 24" stroke-width="2" {...S}><path d="M12 20h9" /><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z" /></svg>;
 export const Backspace = () =>

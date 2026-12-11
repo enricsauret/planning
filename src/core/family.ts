@@ -9,6 +9,5 @@ export const COUPLE: Record<Who, { name: string; ini: string; cls: string }> = {
   nosotros: { name: "Nosotros", ini: "N", cls: "nosotros" },
 };
 
-export const kidsText = (k: Kids) => (k === "both" ? "los dos" : KIDS[k]);
 export const otherKid = (k: Kids) => (k === "alex" ? KIDS.marc : k === "marc" ? KIDS.alex : "");
 export const initial = (name: string) => name.trim().charAt(0).toUpperCase();

@@ -53,9 +53,15 @@ function readCookie(req) {
   return null;
 }
 
-export async function newSession(res, personId) {
+// Al entrar se cierra la sesión anterior de ese móvil (si la había) y se limpian las que llevan un año sin usarse:
+// como se pide el PIN cada vez que se abre la app, si no se borraran se irían acumulando.
+export async function newSession(req, res, personId) {
   const token = randomBytes(32).toString("base64url");
-  await db()`insert into sessions (token_hash, person_id) values (${hash(token)}, ${personId})`;
+  const old = readCookie(req);
+  const sql = db();
+  if (old) await sql`delete from sessions where token_hash = ${hash(old)}`;
+  await sql`delete from sessions where last_seen < now() - interval '1 year'`;
+  await sql`insert into sessions (token_hash, person_id) values (${hash(token)}, ${personId})`;
   res.setHeader("Set-Cookie", `${COOKIE}=${token}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=31536000`);
 }
 
@@ -69,11 +75,14 @@ export async function endSession(req, res) {
 export async function me(req) {
   const token = readCookie(req);
   if (!token) return null;
-  const rows = await db()`
-    update sessions s set last_seen = now() from people p
-    where s.token_hash = ${hash(token)} and p.id = s.person_id
-    returning p.id, p.name, p.role`;
-  return rows[0] || null;
+  const h = hash(token);
+  const [row] = await db()`
+    select p.id, p.name, p.role, s.last_seen < now() - interval '1 day' as stale
+    from sessions s join people p on p.id = s.person_id where s.token_hash = ${h}`;
+  if (!row) return null;
+  // «Último uso» se apunta como mucho una vez al día (no hace falta escribir en cada petición)
+  if (row.stale) await db()`update sessions set last_seen = now() where token_hash = ${h}`;
+  return { id: row.id, name: row.name, role: row.role };
 }
 
 export function sameSecret(got, want) {
@@ -121,8 +130,9 @@ function vapid() {
   return true;
 }
 
-// Envía a todos los móviles de esas personas; build(person) da {title, body, url}
-export async function notify(personIds, build) {
+// Envía a todos los móviles de esas personas; build(person) da {title, body, url}.
+// ttl: segundos que el aviso espera si el móvil está apagado o sin conexión (pasado ese tiempo ya no se entrega).
+export async function notify(personIds, build, ttl = 60 * 60 * 12) {
   if (!personIds.length || !vapid()) return 0;
   const subs = await db()`
     select s.endpoint, s.p256dh, s.auth, p.id, p.name, p.role
@@ -133,7 +143,7 @@ export async function notify(personIds, build) {
   await Promise.all(subs.map(async (s) => {
     try {
       await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } },
-        JSON.stringify(build(s)), { TTL: 60 * 60 * 12, urgency: "normal" });
+        JSON.stringify(build(s)), { TTL: ttl, urgency: "normal" });
       sent++;
     } catch (e) {
       if (e && (e.statusCode === 404 || e.statusCode === 410)) gone.push(s.endpoint);

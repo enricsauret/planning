@@ -1,5 +1,5 @@
 // Notificaciones en este móvil.
-import { get, post } from "./api.js";
+import { get, post, postQuiet } from "./api.js";
 
 export type PushStatus = "on" | "off" | "blocked" | "unsupported" | "unconfigured";
 
@@ -34,7 +34,7 @@ export async function pushStatus(): Promise<PushStatus> {
   if (sub && Notification.permission === "granted") {
     // Se vuelve a guardar por si en este móvil ha entrado otra persona
     const j = sub.toJSON();
-    post("/api/push?a=on", { endpoint: j.endpoint, keys: j.keys }).catch(() => {});
+    postQuiet("/api/push?a=on", { endpoint: j.endpoint, keys: j.keys }).catch(() => {});
     return "on";
   }
   return "off";

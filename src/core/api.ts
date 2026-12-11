@@ -24,5 +24,8 @@ async function send<T>(path: string, init?: RequestInit): Promise<T> {
 }
 
 export const get = <T>(path: string) => call<T>(path);
+// Sin spinner: para lo que se hace por detrás y el usuario no espera (p. ej. reapuntar los avisos al abrir)
+export const postQuiet = <T>(path: string, payload: unknown = {}) =>
+  send<T>(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
 export const post = <T>(path: string, payload: unknown = {}) =>
   call<T>(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });

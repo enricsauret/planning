@@ -68,7 +68,7 @@ function App() {
     <>
       <Instalar />
       {screen}
-      {me && <Avisos />}
+      {me && <Avisos key={me.id} />}
       {me && locked && (
         <div class="lock"><Login lockedFor={me} onIn={(p) => { setMe(p); setLocked(false); }} /></div>
       )}

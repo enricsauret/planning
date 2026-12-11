@@ -30,7 +30,7 @@ h2 { margin: 0; }
 .screen > * { min-width: 0; }
 .screen { max-width: 480px; margin: 0 auto; min-height: 100vh; min-height: 100dvh; padding: calc(24px + env(safe-area-inset-top)) 18px calc(124px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 14px; }
 .row { display: flex; align-items: center; } .col { display: flex; flex-direction: column; }
-.between { justify-content: space-between; } .gap8 { gap: 8px; } .gap10 { gap: 10px; } .gap12 { gap: 12px; }
+.between { justify-content: space-between; } .gap8 { gap: 8px; } .gap12 { gap: 12px; }
 .center { text-align: center; } .muted { color: var(--muted); } .small { font-size: 13px; } .big { font-size: 17px; }
 .strong { font-weight: 700; font-size: 15px; } .mb12 { margin-bottom: 12px; } .mt8 { margin: 8px 0 0; }
 .over { font-size: 13px; font-weight: 600; color: var(--muted); }
@@ -42,9 +42,8 @@ h2 { margin: 0; }
 
 /* Colores de cada pareja */
 .yayos-bg { background: var(--yayos); color: #fff; } .avis-bg { background: var(--avis); color: #fff; }
-.padres-bg { background: #3D6E8F; color: #fff; } .nosotros-bg { background: var(--nos); color: #fff; } .grey-bg { background: #B5AEA2; color: #fff; }
+.nosotros-bg { background: var(--nos); color: #fff; } .grey-bg { background: #B5AEA2; color: #fff; }
 .yayos-tint { background: var(--yayos-tint); color: var(--yayos-ink); } .avis-tint { background: var(--avis-tint); color: var(--avis-ink); }
-.yayos-ink { color: var(--yayos-ink); } .avis-ink { color: var(--avis-ink); }
 
 .avatar { width: 36px; height: 36px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; flex: none; }
 .avatar.sm { width: 24px; height: 24px; font-size: 11px; } .avatar.lg { width: 48px; height: 48px; font-size: 20px; font-weight: 800; }
@@ -62,16 +61,15 @@ h2 { margin: 0; }
 .tick { position: absolute; right: -3px; bottom: -3px; width: 16px; height: 16px; border-radius: 50%; background: var(--avis); color: #fff; border: 2px solid var(--card); display: flex; align-items: center; justify-content: center; }
 
 /* Días */
-.days { display: flex; flex-direction: column; gap: 8px; }
+.days { display: flex; flex-direction: column; gap: 10px; }
 .day { display: flex; align-items: center; gap: 12px; background: var(--card); border: 0; border-radius: 18px; padding: 10px 12px; text-align: left; width: 100%; }
 .day.t-yayos { background: var(--yayos-tint); color: var(--yayos-ink); }
 .day.t-avis { background: var(--avis-tint); color: var(--avis-ink); }
 .day.t-nosotros { background: var(--nos-tint); color: var(--nos-ink); }
 .day.t-yayos .pill.yayos-tint, .day.t-avis .pill.avis-tint, .day.t-nosotros .pill.free { background: transparent; padding-left: 0; }
-.day.t-yayos .split .pill.yayos-tint, .day.t-avis .split .pill.avis-tint { padding-left: 0; }
 .day.missing { outline: 2px dashed var(--warn-line); outline-offset: -2px; }
-.day.today { outline: 2px solid var(--ink); outline-offset: -2px; }
-.day.today.missing { outline: 2px dashed var(--warn-line); }
+.day.today { box-shadow: inset 0 0 0 3px var(--ink); }   /* hoy: borde por dentro */
+.day.today.missing { box-shadow: none; outline: 3px dashed var(--warn-line); outline-offset: -3px; }
 .date { width: 44px; padding: 4px 0; border-radius: 12px; text-align: center; flex: none; display: flex; flex-direction: column; }
 .day.today .date { background: var(--ink); color: var(--bg); }
 .day.missing:not(.today) .date { color: #A86200; }
@@ -80,7 +78,6 @@ h2 { margin: 0; }
 .pill { display: flex; align-items: center; gap: 8px; border-radius: 12px; padding: 7px 10px; font-size: 13px; min-width: 0; }
 .pill b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .none-pill { background: var(--warn-bg); color: var(--warn); } .free { background: var(--nos-tint); color: var(--nos-ink); }
-.split { display: flex; gap: 6px; } .split .pill { flex: 1; padding: 7px 8px; font-size: 12px; gap: 6px; }
 
 /* Botones */
 .bottom { margin-top: auto; display: flex; flex-direction: column; gap: 8px; padding-top: 8px; }
@@ -116,7 +113,6 @@ h2 { margin: 0; }
 
 /* Yayos y avis */
 .hello { margin-top: 4px; }
-.push-ask { display: flex; gap: 12px; align-items: center; border: 2px solid var(--line); }
 
 /* Botón flotante de avisos (icono y texto), igual que en la app del ascensor */
 .fab { position: fixed; right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 10;
@@ -175,21 +171,14 @@ h2 { margin: 0; }
 .day.m-yayos .pill, .day.m-avis .pill { background: transparent; color: #fff; padding-left: 0; }
 .day.m-yayos .avatar, .day.m-avis .avatar { background: #fff; color: #1C1B1A; }
 .day.plain { background: var(--card); }
-/* Los padres siempre en lila, también dentro de una tarjeta de color */
-.day .split .pill.free { background: var(--nos-tint); color: var(--nos-ink); padding-left: 8px; }
-.day .split .pill.free .avatar { background: var(--nos); color: #fff; }
 .hola { font-weight: 600; color: var(--muted); }
 .hello .h1 { font-size: 24px; white-space: nowrap; }
-.day.ro .split .pill:first-child { flex: 1; } .day.ro .split .pill:last-child { flex: none; }
 .ptxt { min-width: 0; }
 /* Yayos y avis: letra algo más grande en las tarjetas */
-.day.ro { padding: 12px 12px; }
+.day.ro { padding: 12px 10px; gap: 8px; }
 .day.ro .pill { font-size: 15px; padding: 9px 8px; gap: 8px; }
-.day.ro .split .pill { font-size: 13.5px; padding: 9px 8px; gap: 6px; }
-.day.ro .avatar.sm { width: 26px; height: 26px; font-size: 12px; }
+.day.ro .avatar.sm { width: 24px; height: 24px; font-size: 12px; }
 .day.ro .dnum { font-size: 21px; }
-.day.ro .split .pill { font-size: 13px; padding: 8px 6px; gap: 5px; }
-.day.ro .split .avatar.sm { width: 22px; height: 22px; font-size: 11px; }
 .day.ro.edit { cursor: pointer; }
 
 /* Efecto al pulsar */
@@ -201,13 +190,7 @@ h2 { margin: 0; }
 .btn-dark:active, .btn-main:active, .btn-role:active { transform: scale(.98); opacity: .85; }
 .day.edit:active { transform: scale(.985); opacity: .85; }
 @media (prefers-reduced-motion: reduce) { .key:active, .who-btn:active, .round:active, .day.edit:active { transform: none; } }
-/* Días con dos etiquetas: con icono pequeño y la misma letra que en el resto */
-.day.ro { gap: 10px; }
-.day.ro .date { width: 38px; }
-.day.ro .split { gap: 5px; }
-.day.ro .split .pill { font-size: 15px; padding: 8px 7px; gap: 5px; }
-.day.ro .split .pill:first-child { padding-left: 0; }
-.day.ro .split .avatar.sm { width: 20px; height: 20px; font-size: 10px; }
+.day.ro .date { width: 34px; }
 
 .hero.nosotros-hero { background: var(--nos-tint); color: var(--nos-ink); }
 /* Modo claro: tarjetas de color pleno para distinguir de un vistazo quién va */
@@ -219,43 +202,23 @@ h2 { margin: 0; }
   .day.edit.t-yayos .date, .day.edit.t-avis .date, .day.edit.t-nosotros .date { color: #fff; }
   .day.edit.t-yayos .pill.yayos-tint, .day.edit.t-avis .pill.avis-tint, .day.edit.t-nosotros .pill.free { background: transparent; color: #fff; padding-left: 0; }
   .day.edit.t-yayos .avatar, .day.edit.t-avis .avatar, .day.edit.t-nosotros .avatar { background: #fff; color: #1C1B1A; }
-  .day.edit.t-yayos .split .pill.yayos-tint, .day.edit.t-avis .split .pill.avis-tint { padding-left: 0; }
 }
 
-/* Hoy: marco grueso por fuera y cuadro de fecha bien marcado */
-.day.today { outline: 3px solid var(--ink); outline-offset: 2px; }
-.day.today.missing { outline: 3px dashed var(--warn-line); }
-.day.today .date, .day.ro.today .date { background: var(--ink); color: var(--bg); }
-/* Días con dos etiquetas: icono del mismo tamaño que en el resto */
-.day.ro .split .avatar.sm { width: 26px; height: 26px; font-size: 12px; }
-.day.ro .split .pill { padding: 8px 6px; gap: 4px; }
-.day.ro .split .pill:first-child { padding-left: 0; }
-.day.ro .date { width: 34px; }
-.day.ro { gap: 8px; padding-left: 10px; padding-right: 10px; }
-.day.ro .split .avatar.sm { width: 24px; height: 24px; }
-.day.ro .split { gap: 4px; }
-.day.ro .split .pill { padding: 8px 5px; gap: 4px; }
-.day.ro .split .ptxt { white-space: nowrap; }
-.day.ro .avatar.sm { width: 24px; height: 24px; font-size: 12px; }
 /* Modo claro, yayos y avis: tono medio para las tarjetas de los demás (ni pleno ni casi blanco) */
 @media (prefers-color-scheme: light) {
   .day.ro:not(.edit).t-yayos, .hero.yayos-tint { background: color-mix(in srgb, var(--yayos) 27%, var(--bg)); }
   .day.ro:not(.edit).t-avis, .hero.avis-tint { background: color-mix(in srgb, var(--avis) 27%, var(--bg)); }
   .day.ro:not(.edit).t-nosotros, .hero.nosotros-hero { background: color-mix(in srgb, var(--nos) 27%, var(--bg)); }
 }
-/* Hoy: borde por dentro (sin hueco claro ni invadir a las tarjetas vecinas) */
-.days { gap: 10px; }
-.day.today { outline: none; box-shadow: inset 0 0 0 3px var(--ink); }
-.day.today.missing { box-shadow: none; outline: 3px dashed var(--warn-line); outline-offset: -3px; }
 .btn-done.yayos { background: var(--yayos-tint); color: var(--yayos-ink); border-color: var(--yayos); }
-.btn-role.yayos-bg { background: var(--yayos-tint); color: var(--yayos-ink); border: 2px solid var(--yayos); }
-.btn-role.avis-bg { background: var(--avis-tint); color: var(--avis-ink); border: 2px solid var(--avis); }
-.btn-role.yayos-bg, .btn-role.avis-bg { background: transparent; }
+/* «Visto» sin pulsar: solo borde; al pulsar se rellena */
+.btn-role.yayos-bg { background: transparent; color: var(--yayos-ink); border: 2px solid var(--yayos); }
+.btn-role.avis-bg { background: transparent; color: var(--avis-ink); border: 2px solid var(--avis); }
 .btn-role.yayos-bg:active { background: var(--yayos-tint); }
 .btn-role.avis-bg:active { background: var(--avis-tint); }
 .day .pill.none-pill { background: transparent; padding-left: 0; }
 .lock { position: fixed; inset: 0; z-index: 40; background: var(--bg); overflow-y: auto; }
-.nudges { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line, rgba(128,128,128,.25)); display: flex; flex-direction: column; gap: 10px; }
+.nudges { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; }
 .nudge-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .nudge-row .pill-btn { align-self: center; display: inline-flex; align-items: center; gap: 6px; }
 .pill-btn:disabled { opacity: .45; }

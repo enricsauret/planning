@@ -2,7 +2,7 @@
 import { useState } from "preact/hooks";
 import type { DayPlan, Kids, Person, SeenRow, Who } from "../../core/types.js";
 import { today, weekDays, shortDay, longDay, dayNum, monthName } from "../../core/dates.js";
-import { COUPLE, KIDS, kidsText, otherKid, initial } from "../../core/family.js";
+import { COUPLE, KIDS, otherKid, initial } from "../../core/family.js";
 import { WeekHeader } from "../../ui/week-header.js";
 import { Bell, Check, Pencil } from "../../ui/icons.js";
 import { usePadres } from "./padres.vm.js";
@@ -123,10 +123,8 @@ function DayRow({ day, plan, isToday, onClick }: { day: string; plan?: DayPlan; 
           <span class="pill none-pill"><span class="avatar sm grey-bg">?</span><span class="ptxt"><b>Sin asignar</b> - Falta decidir</span></span>
         ) : plan!.who === "nosotros" ? (
           <span class="pill free"><span class="avatar sm nosotros-bg">N</span><span class="ptxt"><b>Nosotros</b> - Recogemos a los dos</span></span>
-        ) : plan!.kids === "both" ? (
-          <span class={`pill ${plan!.who}-tint`}><span class={`avatar sm ${plan!.who}-bg`}>{COUPLE[plan!.who!].ini}</span><span class="ptxt"><b>{COUPLE[plan!.who!].name}</b> - Recogen a los dos</span></span>
         ) : (
-          <span class={`pill ${plan!.who}-tint`}><span class={`avatar sm ${plan!.who}-bg`}>{COUPLE[plan!.who!].ini}</span><span class="ptxt"><b>{COUPLE[plan!.who!].name}</b> - {kidsText(plan!.kids)}</span></span>
+          <span class={`pill ${plan!.who}-tint`}><span class={`avatar sm ${plan!.who}-bg`}>{COUPLE[plan!.who!].ini}</span><span class="ptxt"><b>{COUPLE[plan!.who!].name}</b> - {plan!.kids === "both" ? "Recogen a los dos" : KIDS[plan!.kids]}</span></span>
         )}
       </span>
     </button>

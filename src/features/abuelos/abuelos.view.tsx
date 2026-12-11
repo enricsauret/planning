@@ -6,6 +6,7 @@ import { today, weekDays, shortDay, longDay, dayNum, mondayOf, weekday } from ".
 import { KIDS, COUPLE, initial } from "../../core/family.js";
 import { WeekHeader } from "../../ui/week-header.js";
 import { Check } from "../../ui/icons.js";
+import { useOnResume } from "../../ui/resume.js";
 
 export function Abuelos({ me, start, onWeek }: { me: Person; start: string; onWeek: (s: string) => void }) {
   const [week, setWeek] = useState<GrandWeek | null>(null);
@@ -19,6 +20,7 @@ export function Abuelos({ me, start, onWeek }: { me: Person; start: string; onWe
     catch { setError("No se ha podido cargar. Revisa la conexión."); }
   }, [start]);
   useEffect(() => { setWeek(null); load(); }, [load]);
+  useOnResume(load);
 
   async function markSeen() {
     setBusy(true);
@@ -91,10 +93,8 @@ function GDay({ day, plan, role, isToday }: { day: string; plan?: DayPlan; role:
           <span class="pill none-pill"><span class="avatar sm grey-bg">?</span><b>Sin planificar</b></span>
         ) : who === "nosotros" ? (
           <span class="pill free"><span class="avatar sm nosotros-bg">P</span><span class="ptxt"><b>Padres</b> - Recogen a los dos</span></span>
-        ) : plan.kids === "both" ? (
-          <span class={`pill ${who}-tint`}><span class={`avatar sm ${who}-bg`}>{COUPLE[who].ini}</span><span class="ptxt"><b>{whoName(who, role)}</b> - {whatText(plan, mine)}</span></span>
         ) : (
-          <span class={`pill ${who}-tint`}><span class={`avatar sm ${who}-bg`}>{COUPLE[who].ini}</span><span class="ptxt"><b>{whoName(who, role)}</b> - {KIDS[plan.kids]}</span></span>
+          <span class={`pill ${who}-tint`}><span class={`avatar sm ${who}-bg`}>{COUPLE[who].ini}</span><span class="ptxt"><b>{whoName(who, role)}</b> - {whatText(plan, mine)}</span></span>
         )}
       </span>
     </div>

@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useState } from "preact/hooks";
 import { get, post } from "../../core/api.js";
 import type { DayPlan, Kids, ParentWeek, Who } from "../../core/types.js";
+import { useOnResume } from "../../ui/resume.js";
 
 export function usePadres(start: string) {
   const [week, setWeek] = useState<ParentWeek | null>(null);
@@ -18,6 +19,7 @@ export function usePadres(start: string) {
   }, [start]);
 
   useEffect(() => { setWeek(null); load(); }, [load]);
+  useOnResume(load);
 
   async function saveDay(day: string, who: Who | null, kids: Kids) {
     // Se pinta ya y se guarda por detrás
