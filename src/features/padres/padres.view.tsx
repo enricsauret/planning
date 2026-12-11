@@ -85,7 +85,7 @@ const joinNames = (n: string[]) => (n.length <= 1 ? n.join("") : `${n.slice(0, -
 function DayRow({ day, plan, isToday, onClick }: { day: string; plan?: DayPlan; isToday: boolean; onClick: () => void }) {
   const unassigned = !plan || !plan.who;
   return (
-    <button class={`day${unassigned ? " missing" : ""}${isToday ? " today" : ""}`} onClick={onClick}
+    <button class={`day${unassigned ? " missing" : ` t-${plan!.who}`}${isToday ? " today" : ""}`} onClick={onClick}
       aria-label={`${longDay(day)} ${dayNum(day)}: editar`}>
       <span class="date">
         <span class="dname">{isToday ? "Hoy" : shortDay(day)}</span>
