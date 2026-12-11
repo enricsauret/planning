@@ -11,6 +11,8 @@ import { Abuelos } from "./features/abuelos/abuelos.view.js";
 import { Avisos } from "./features/avisos/avisos.view.js";
 import { Instalar } from "./features/instalar/instalar.view.js";
 
+const LOCK_AFTER_MS = 60 * 60 * 1000;
+
 function weekFromUrl(): string {
   const w = new URLSearchParams(location.search).get("w");
   return isMonday(w) ? w : defaultWeek();
@@ -20,6 +22,19 @@ function App() {
   const [me, setMe] = useState<Person | null | undefined>(undefined);
   const [offline, setOffline] = useState(false);
   const [start, setStart] = useState(weekFromUrl);
+  // Bloqueo con PIN: siempre al abrir la app; y al volver, solo si ha estado más de 1 hora en segundo plano
+  const [locked, setLocked] = useState(true);
+
+  useEffect(() => {
+    let hiddenAt = 0;
+    const onVis = () => {
+      if (document.hidden) hiddenAt = Date.now();
+      else if (hiddenAt && Date.now() - hiddenAt >= LOCK_AFTER_MS) { setLocked(true); hiddenAt = 0; }
+      else hiddenAt = 0;
+    };
+    document.addEventListener("visibilitychange", onVis);
+    return () => document.removeEventListener("visibilitychange", onVis);
+  }, []);
 
   useEffect(() => {
     get<{ me: Person }>("/api/auth?a=me")
@@ -43,7 +58,7 @@ function App() {
   else if (!me) {
     screen = offline
       ? <main class="screen"><p class="msg-error center">Sin conexión. Prueba otra vez en un rato.</p></main>
-      : <Login onIn={setMe} />;
+      : <Login onIn={(p) => { setMe(p); setLocked(false); }} />;
   } else {
     screen = me.role === "padres"
       ? <Padres me={me} start={start} onWeek={changeWeek} onLogout={logout} />
@@ -54,6 +69,9 @@ function App() {
       <Instalar />
       {screen}
       {me && <Avisos />}
+      {me && locked && (
+        <div class="lock"><Login lockedFor={me} onIn={(p) => { setMe(p); setLocked(false); }} /></div>
+      )}
     </>
   );
 }

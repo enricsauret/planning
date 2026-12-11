@@ -254,3 +254,4 @@ h2 { margin: 0; }
 .btn-role.yayos-bg:active { background: var(--yayos-tint); }
 .btn-role.avis-bg:active { background: var(--avis-tint); }
 .day .pill.none-pill { background: transparent; padding-left: 0; }
+.lock { position: fixed; inset: 0; z-index: 40; background: var(--bg); overflow-y: auto; }
