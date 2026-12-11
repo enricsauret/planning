@@ -64,7 +64,7 @@ export function Abuelos({ me, start, onWeek, onLogout }: { me: Person; start: st
 // Lo de hoy en grande, con el color de quien los recoge (macizo si sois vosotros)
 function Hero({ plan, role, day }: { plan?: DayPlan; role: "yayos" | "avis"; day: string }) {
   const who: Who | null = plan?.who ?? null;
-  const cls = who === role ? `${role}-bg` : who && who !== "nosotros" ? `${who}-tint` : "free";
+  const cls = who === role ? `${role}-bg` : who === "nosotros" ? "nosotros-hero" : who ? `${who}-tint` : "free";
   return (
     <section class={`hero ${cls}`}>
       <div class="hero-tag">Hoy · {longDay(day)} {dayNum(day)}</div>

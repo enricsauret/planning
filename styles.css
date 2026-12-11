@@ -209,3 +209,17 @@ h2 { margin: 0; }
 .day.ro .split .pill { font-size: 15px; padding: 8px 7px; gap: 5px; }
 .day.ro .split .pill:first-child { padding-left: 0; }
 .day.ro .split .avatar.sm { width: 20px; height: 20px; font-size: 10px; }
+
+.hero.nosotros-hero { background: var(--nos-tint); color: var(--nos-ink); }
+/* Modo claro: tarjetas de color pleno para distinguir de un vistazo quién va */
+@media (prefers-color-scheme: light) {
+  .day.t-yayos, .day.t-avis, .day.t-nosotros, .hero.yayos-tint, .hero.avis-tint, .hero.nosotros-hero { color: #fff; }
+  .day.t-yayos, .hero.yayos-tint { background: var(--yayos); }
+  .day.t-avis, .hero.avis-tint { background: var(--avis); }
+  .day.t-nosotros, .hero.nosotros-hero { background: var(--nos); }
+  .day.t-yayos .date, .day.t-avis .date, .day.t-nosotros .date { color: #fff; }
+  .day.today.t-yayos .date, .day.today.t-avis .date, .day.today.t-nosotros .date { background: rgba(255,255,255,.25); color: #fff; }
+  .day.t-yayos .pill.yayos-tint, .day.t-avis .pill.avis-tint, .day.t-nosotros .pill.free { background: transparent; color: #fff; padding-left: 0; }
+  .day.t-yayos .avatar, .day.t-avis .avatar, .day.t-nosotros .avatar { background: #fff; color: #1C1B1A; }
+  .day.t-yayos .split .pill.yayos-tint, .day.t-avis .split .pill.avis-tint { padding-left: 0; }
+}
