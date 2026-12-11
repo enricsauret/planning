@@ -250,3 +250,6 @@ h2 { margin: 0; }
 .btn-done.yayos { background: var(--yayos-tint); color: var(--yayos-ink); border-color: var(--yayos); }
 .btn-role.yayos-bg { background: var(--yayos-tint); color: var(--yayos-ink); border: 2px solid var(--yayos); }
 .btn-role.avis-bg { background: var(--avis-tint); color: var(--avis-ink); border: 2px solid var(--avis); }
+.btn-role.yayos-bg, .btn-role.avis-bg { background: transparent; }
+.btn-role.yayos-bg:active { background: var(--yayos-tint); }
+.btn-role.avis-bg:active { background: var(--avis-tint); }
