@@ -7,7 +7,6 @@ const ua = navigator.userAgent;
 export const isIOS = /iphone|ipad|ipod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
 const isMobile = isIOS || /android/i.test(ua);
 const standalone = window.matchMedia("(display-mode: standalone)").matches || (navigator as Navigator & { standalone?: boolean }).standalone === true;
-const chromium = "BeforeInstallPromptEvent" in window || "onbeforeinstallprompt" in window;
 
 const KEY = "installed";
 const read = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
@@ -33,8 +32,8 @@ export function useInstall() {
     listeners.add(f);
     return () => { listeners.delete(f); };
   }, []);
-  // Chrome y derivados: solo si el navegador avisa de que se puede instalar. Otros navegadores: con los pasos.
-  const visible = !standalone && isMobile && read() !== "1" && (chromium ? !!deferred : true);
+  // Siempre en el móvil mientras no esté instalada: con el diálogo del navegador si lo hay y, si no, con los pasos.
+  const visible = !standalone && isMobile && read() !== "1";
   async function install(): Promise<boolean> {
     if (!deferred) return false; // sin diálogo del navegador: se enseñan los pasos
     deferred.prompt();

@@ -54,7 +54,7 @@ export function Abuelos({ me, start, onWeek, onLogout }: { me: Person; start: st
         </div>
       )}
 
-      <WeekHeader start={start} onChange={onWeek} over="Vuestra semana" />
+      <WeekHeader start={start} onChange={onWeek} />
       {error && <p class="msg-error">{error}</p>}
       {!week && !error && <p class="muted">Cargando…</p>}
       {week && !pub && <div class="card muted">Aún no hay planning para esta semana.</div>}

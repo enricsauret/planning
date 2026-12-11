@@ -41,7 +41,7 @@ h2 { margin: 0; }
 /* Cabecera de semana */
 .week-head { display: flex; flex-direction: column; gap: 6px; }
 .week-nav h1 { min-width: 0; white-space: nowrap; }
-.pill-btn { border: 2px solid var(--ink); background: transparent; border-radius: 999px; min-height: 36px; padding: 0 14px; font-size: 13px; font-weight: 700; }
+.pill-btn { align-self: flex-start; border: 2px solid var(--ink); background: transparent; border-radius: 999px; min-height: 36px; padding: 0 14px; font-size: 13px; font-weight: 700; }
 .round { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: #fff; display: inline-flex; align-items: center; justify-content: center; }
 
 /* Quién lo ha visto */
