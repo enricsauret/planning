@@ -7,7 +7,7 @@ import { KIDS, COUPLE, otherKid, initial } from "../../core/family.js";
 import { WeekHeader } from "../../ui/week-header.js";
 import { Check } from "../../ui/icons.js";
 
-export function Abuelos({ me, start, onWeek, onLogout }: { me: Person; start: string; onWeek: (s: string) => void; onLogout: () => void }) {
+export function Abuelos({ me, start, onWeek }: { me: Person; start: string; onWeek: (s: string) => void }) {
   const [week, setWeek] = useState<GrandWeek | null>(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -55,7 +55,6 @@ export function Abuelos({ me, start, onWeek, onLogout }: { me: Person; start: st
         ) : (
           <button class={`btn-role big ${role}-bg`} disabled={busy} onClick={markSeen}><Check size={22} />Visto, cuenta conmigo</button>
         ))}
-        <button class="btn-text" onClick={onLogout}>Salir</button>
       </div>
     </main>
   );

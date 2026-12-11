@@ -47,7 +47,7 @@ function App() {
   } else {
     screen = me.role === "padres"
       ? <Padres me={me} start={start} onWeek={changeWeek} onLogout={logout} />
-      : <Abuelos me={me} start={start} onWeek={changeWeek} onLogout={logout} />;
+      : <Abuelos me={me} start={start} onWeek={changeWeek} />;
   }
   return (
     <>
