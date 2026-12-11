@@ -22,7 +22,7 @@ export async function pushStatus(): Promise<PushStatus> {
   const reg = await navigator.serviceWorker.ready;
   const sub = await reg.pushManager.getSubscription();
   if (sub && Notification.permission === "granted") {
-    // Se vuelve a guardar por si cambió de persona en este móvil
+    // Se vuelve a guardar por si en este móvil ha entrado otra persona
     const j = sub.toJSON();
     post("/api/push?a=on", { endpoint: j.endpoint, keys: j.keys }).catch(() => {});
     return "on";
@@ -42,12 +42,13 @@ export async function enablePush(): Promise<PushStatus> {
   return "on";
 }
 
-// Al salir: este móvil deja de recibir avisos de esta persona
-export async function forgetPush(): Promise<void> {
-  if (!supported()) return;
+// Desactivar (o al salir): este móvil deja de recibir avisos
+export async function disablePush(): Promise<PushStatus> {
+  if (!supported()) return "unsupported";
   try {
     const reg = await navigator.serviceWorker.ready;
     const sub = await reg.pushManager.getSubscription();
     if (sub) { await post("/api/push?a=off", { endpoint: sub.endpoint }).catch(() => {}); await sub.unsubscribe(); }
   } catch { /* nada */ }
+  return pushStatus();
 }

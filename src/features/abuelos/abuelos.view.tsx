@@ -4,15 +4,13 @@ import { get, post } from "../../core/api.js";
 import type { GrandWeek, Person } from "../../core/types.js";
 import { today, weekDays, shortDay, longDay, dayNum, mondayOf, weekday } from "../../core/dates.js";
 import { kidsText, otherKid, initial } from "../../core/family.js";
-import { pushStatus, enablePush, type PushStatus } from "../../core/push.js";
 import { WeekHeader } from "../../ui/week-header.js";
-import { Bell, Check } from "../../ui/icons.js";
+import { Check } from "../../ui/icons.js";
 
-export function Abuelos({ me, start, onWeek, onMenu }: { me: Person; start: string; onWeek: (s: string) => void; onMenu: () => void }) {
+export function Abuelos({ me, start, onWeek, onLogout }: { me: Person; start: string; onWeek: (s: string) => void; onLogout: () => void }) {
   const [week, setWeek] = useState<GrandWeek | null>(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
-  const [push, setPush] = useState<PushStatus | null>(null);
   const role = me.role as "yayos" | "avis";
   const t = today();
 
@@ -21,7 +19,6 @@ export function Abuelos({ me, start, onWeek, onMenu }: { me: Person; start: stri
     catch { setError("No se ha podido cargar. Revisa la conexión."); }
   }, [start]);
   useEffect(() => { setWeek(null); load(); }, [load]);
-  useEffect(() => { pushStatus().then(setPush).catch(() => setPush("unsupported")); }, []);
 
   async function markSeen() {
     setBusy(true);
@@ -41,12 +38,6 @@ export function Abuelos({ me, start, onWeek, onMenu }: { me: Person; start: stri
         <div><div class="muted">Hola,</div><div class="h1">{me.name}</div></div>
       </div>
 
-      {push === "off" && (
-        <button class="card push-ask" onClick={async () => setPush(await enablePush().catch(() => "unsupported" as const))}>
-          <Bell /><span><b>Activa los avisos</b><br /><span class="small">Para enterarte cuando haya planning o cambios</span></span>
-        </button>
-      )}
-
       {showToday && (
         <div class="today-card">
           <div class="over light">Hoy · {longDay(t)} {dayNum(t)}</div>
@@ -63,7 +54,7 @@ export function Abuelos({ me, start, onWeek, onMenu }: { me: Person; start: stri
         </div>
       )}
 
-      <WeekHeader start={start} onChange={onWeek} over="Vuestra semana" onMenu={onMenu} />
+      <WeekHeader start={start} onChange={onWeek} over="Vuestra semana" />
       {error && <p class="msg-error">{error}</p>}
       {!week && !error && <p class="muted">Cargando…</p>}
       {week && !pub && <div class="card muted">Aún no hay planning para esta semana.</div>}
@@ -83,15 +74,14 @@ export function Abuelos({ me, start, onWeek, onMenu }: { me: Person; start: stri
         </div>
       )}
 
-      {pub && week && (
-        <div class="bottom">
-          {week.seenByMe ? (
-            <div class="btn-done big"><Check size={22} />Visto · ya lo saben</div>
-          ) : (
-            <button class={`btn-role big ${role}-bg`} disabled={busy} onClick={markSeen}><Check size={22} />Visto, cuenta conmigo</button>
-          )}
-        </div>
-      )}
+      <div class="bottom">
+        {pub && week && (week.seenByMe ? (
+          <div class="btn-done big"><Check size={22} />Visto · ya lo saben</div>
+        ) : (
+          <button class={`btn-role big ${role}-bg`} disabled={busy} onClick={markSeen}><Check size={22} />Visto, cuenta conmigo</button>
+        ))}
+        <button class="btn-text" onClick={onLogout}>Salir</button>
+      </div>
     </main>
   );
 }

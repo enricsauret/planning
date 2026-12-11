@@ -4,11 +4,12 @@ import { useEffect, useState } from "preact/hooks";
 import { get, post } from "./core/api.js";
 import type { Person } from "./core/types.js";
 import { defaultWeek, isMonday } from "./core/dates.js";
-import { forgetPush } from "./core/push.js";
+import { disablePush } from "./core/push.js";
 import { Login } from "./features/login/login.view.js";
 import { Padres } from "./features/padres/padres.view.js";
 import { Abuelos } from "./features/abuelos/abuelos.view.js";
-import { Menu } from "./ui/menu.js";
+import { Avisos } from "./features/avisos/avisos.view.js";
+import { Instalar } from "./features/instalar/instalar.view.js";
 
 function weekFromUrl(): string {
   const w = new URLSearchParams(location.search).get("w");
@@ -19,7 +20,6 @@ function App() {
   const [me, setMe] = useState<Person | null | undefined>(undefined);
   const [offline, setOffline] = useState(false);
   const [start, setStart] = useState(weekFromUrl);
-  const [menu, setMenu] = useState(false);
 
   useEffect(() => {
     get<{ me: Person }>("/api/auth?a=me")
@@ -33,24 +33,27 @@ function App() {
   }
 
   async function logout() {
-    await forgetPush();
+    await disablePush();
     await post("/api/auth?a=logout").catch(() => {});
-    setMenu(false);
     setMe(null);
   }
 
-  if (me === undefined) return <main class="screen"><p class="muted center">Cargando…</p></main>;
-  if (!me) {
-    return offline
+  let screen;
+  if (me === undefined) screen = <main class="screen"><p class="muted center">Cargando…</p></main>;
+  else if (!me) {
+    screen = offline
       ? <main class="screen"><p class="msg-error center">Sin conexión. Prueba otra vez en un rato.</p></main>
       : <Login onIn={setMe} />;
+  } else {
+    screen = me.role === "padres"
+      ? <Padres me={me} start={start} onWeek={changeWeek} onLogout={logout} />
+      : <Abuelos me={me} start={start} onWeek={changeWeek} onLogout={logout} />;
   }
   return (
     <>
-      {me.role === "padres"
-        ? <Padres me={me} start={start} onWeek={changeWeek} onMenu={() => setMenu(true)} />
-        : <Abuelos me={me} start={start} onWeek={changeWeek} onMenu={() => setMenu(true)} />}
-      {menu && <Menu me={me} onClose={() => setMenu(false)} onLogout={logout} />}
+      <Instalar />
+      {screen}
+      {me && <Avisos />}
     </>
   );
 }

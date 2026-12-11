@@ -7,7 +7,7 @@ import { WeekHeader } from "../../ui/week-header.js";
 import { Bell, Check, House, Pencil } from "../../ui/icons.js";
 import { usePadres } from "./padres.vm.js";
 
-export function Padres({ start, onWeek, onMenu }: { me: Person; start: string; onWeek: (s: string) => void; onMenu: () => void }) {
+export function Padres({ start, onWeek, onLogout }: { me: Person; start: string; onWeek: (s: string) => void; onLogout: () => void }) {
   const { week, error, sending, saveDay, publish } = usePadres(start);
   const [editing, setEditing] = useState<string | null>(null);
   const t = today();
@@ -17,7 +17,7 @@ export function Padres({ start, onWeek, onMenu }: { me: Person; start: string; o
 
   return (
     <main class="screen">
-      <WeekHeader start={start} onChange={onWeek} over="Quién va a buscarlos" onMenu={onMenu} />
+      <WeekHeader start={start} onChange={onWeek} over="Quién va a buscarlos" />
       {error && <p class="msg-error">{error}</p>}
       {!week && !error && <p class="muted">Cargando…</p>}
       {week && (
@@ -49,6 +49,7 @@ export function Padres({ start, onWeek, onMenu }: { me: Person; start: string; o
             ) : week.version > 0 ? (
               <div class="btn-done"><Check />Planning enviado</div>
             ) : null}
+            <button class="btn-text" onClick={onLogout}>Salir</button>
           </div>
         </>
       )}

@@ -13,6 +13,11 @@ al otro lo recogen los padres. Todos usan Android.
   Si no pueden, avisan por privado (fuera de la app).
 - Aviso diario a las **12:00** (lunes a viernes) solo a la pareja que recoge ese día.
 
+## Pantallas
+- Cabecera: flechas de semana pegadas a la fecha y, fuera de la semana actual, botón «Esta semana» (sábado y domingo se abre la siguiente).
+- Campana flotante «Avisos activados / desactivados» abajo a la derecha (como en la app del ascensor); no hay menú. «Salir» al final.
+- Pestaña «Instalar» que asoma arriba en el móvil si la web aún no está instalada como app.
+
 ## Cómo está montado
 - Front: Preact + TypeScript, empaquetado con esbuild (`build.mjs`) en `dist/`. Tipografía Plus Jakarta Sans.
 - Servidor: funciones de Vercel en `api/` (`auth`, `plan`, `push`, `daily`), base de datos **Neon** (`DATABASE_URL`).
