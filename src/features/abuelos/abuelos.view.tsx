@@ -51,7 +51,7 @@ export function Abuelos({ me, start, onWeek, onLogout }: { me: Person; start: st
 
       <div class="bottom">
         {pub && week && (week.seenByMe ? (
-          <div class="btn-done big"><Check size={22} />Visto - Ya lo saben</div>
+          <div class={`btn-done big ${role}`}><Check size={22} />Visto - Ya lo saben</div>
         ) : (
           <button class={`btn-role big ${role}-bg`} disabled={busy} onClick={markSeen}><Check size={22} />Visto, cuenta conmigo</button>
         ))}

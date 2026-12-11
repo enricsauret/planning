@@ -247,3 +247,4 @@ h2 { margin: 0; }
 .days { gap: 10px; }
 .day.today { outline: none; box-shadow: inset 0 0 0 3px var(--ink); }
 .day.today.missing { box-shadow: none; outline: 3px dashed var(--warn-line); outline-offset: -3px; }
+.btn-done.yayos { background: var(--yayos-tint); color: var(--yayos-ink); border-color: var(--yayos); }
