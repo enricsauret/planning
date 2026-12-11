@@ -118,15 +118,6 @@ h2 { margin: 0; }
 /* Yayos y avis */
 .hello { margin-top: 4px; }
 .push-ask { display: flex; gap: 12px; align-items: center; border: 2px solid var(--line); }
-.today-card { background: var(--ink); color: var(--bg); border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 10px; }
-.over.light { color: color-mix(in srgb, var(--bg) 80%, transparent); text-transform: uppercase; letter-spacing: .6px; }
-.today-big { font-size: 24px; font-weight: 800; line-height: 1.2; }
-.light2 { color: color-mix(in srgb, var(--bg) 75%, transparent); font-size: 14px; }
-.wrow { display: flex; align-items: center; gap: 12px; font-size: 16px; min-height: 26px; }
-.wrow.is-today .wday { color: var(--ink); }
-.wday { width: 48px; font-weight: 700; color: var(--muted); }
-.wmine { display: flex; align-items: center; gap: 8px; font-weight: 700; }
-.dot-s { width: 10px; height: 10px; border-radius: 3px; }
 
 /* Botón flotante de avisos (icono y texto), igual que en la app del ascensor */
 .fab { position: fixed; right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 10;
@@ -174,3 +165,23 @@ h2 { margin: 0; }
 @keyframes loader-in { from { opacity: 0 } }
 @keyframes spin { to { transform: rotate(360deg) } }
 @media (prefers-reduced-motion: reduce) { .loader-spin { animation-duration: 2.4s; } .loader { animation: none; } }
+
+/* Yayos y avis: hoy en grande y la semana en tarjetas de color */
+.hero { border-radius: 26px; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+.hero.free { background: var(--soft); color: var(--ink2); }
+.hero-tag { font-size: 12px; font-weight: 800; letter-spacing: .7px; text-transform: uppercase; opacity: .8; }
+.hero-big { font-size: 26px; font-weight: 800; line-height: 1.15; letter-spacing: -.4px; }
+.hero-sub { font-size: 14px; font-weight: 600; opacity: .85; }
+.kids { display: inline-flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
+.kid { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; }
+.kid-av { width: 30px; height: 30px; border-radius: 50%; background: var(--card); color: var(--ink); display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; flex: none; }
+.kids.big .kid { font-size: 22px; } .kids.big .kid-av { width: 52px; height: 52px; font-size: 22px; }
+.day.ro { cursor: default; }
+.day.m-yayos { background: var(--yayos); color: #fff; } .day.m-avis { background: var(--avis); color: #fff; }
+.day.m-yayos .date, .day.m-avis .date { color: #fff; }
+.day.today.m-yayos .date, .day.today.m-avis .date { background: rgba(255,255,255,.25); color: #fff; }
+.day.m-yayos .pill, .day.m-avis .pill { background: transparent; color: #fff; padding-left: 0; }
+.day.m-yayos .avatar, .day.m-avis .avatar { background: #fff; color: var(--ink); }
+.day.m-yayos .split .pill.free, .day.m-avis .split .pill.free { background: rgba(255,255,255,.22); padding-left: 8px; }
+.day.m-yayos .split .pill.free .avatar, .day.m-avis .split .pill.free .avatar { background: rgba(255,255,255,.6); }
+.day.plain { background: var(--card); }
