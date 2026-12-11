@@ -202,7 +202,10 @@ h2 { margin: 0; }
 .btn-dark:active, .btn-main:active, .btn-role:active { transform: scale(.98); opacity: .85; }
 .day.edit:active { transform: scale(.985); opacity: .85; }
 @media (prefers-reduced-motion: reduce) { .key:active, .who-btn:active, .round:active, .day.edit:active { transform: none; } }
-/* Días con dos etiquetas: sin icono para que quepa la misma letra que en el resto */
-.day.ro .split .avatar { display: none; }
-.day.ro .split .pill { font-size: 15px; padding: 9px 10px; }
+/* Días con dos etiquetas: con icono pequeño y la misma letra que en el resto */
+.day.ro { gap: 10px; }
+.day.ro .date { width: 38px; }
+.day.ro .split { gap: 5px; }
+.day.ro .split .pill { font-size: 15px; padding: 8px 7px; gap: 5px; }
 .day.ro .split .pill:first-child { padding-left: 0; }
+.day.ro .split .avatar.sm { width: 20px; height: 20px; font-size: 10px; }
