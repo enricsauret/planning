@@ -7,7 +7,7 @@
   --bg: #F6F3EC; --card: #FFFFFF; --ink: #1C1B1A; --ink2: #3B3833; --muted: #6B665E; --line: #DDD7CB; --soft: #F1EEE6;
   --yayos: #B9531A; --yayos-tint: #FCEBDD; --yayos-ink: #8A3A0C;
   --avis: #1F7A5C; --avis-tint: #E6F2EC; --avis-ink: #145240;
-  --nos: #8A847A; --nos-tint: #ECE8DF; --warn-bg: #FFF4E5; --warn: #8A5300; --warn2: #6B4A1A; --warn-line: #E3A33B; --error: #A3261B;
+  --nos: #7A5BB5; --nos-tint: #EEE8F8; --nos-ink: #4B3380; --warn-bg: #FFF4E5; --warn: #8A5300; --warn2: #6B4A1A; --warn-line: #E3A33B; --error: #A3261B;
   color-scheme: light dark;
 }
 /* Modo oscuro: sigue el del móvil */
@@ -16,7 +16,7 @@
     --bg: #151412; --card: #22201D; --ink: #F2EFE8; --ink2: #D8D3C8; --muted: #A39D92; --line: #3A3631; --soft: #2C2924;
     --yayos: #D9703A; --yayos-tint: #3B2515; --yayos-ink: #F4B88C;
     --avis: #2E9A76; --avis-tint: #14312A; --avis-ink: #93D8BB;
-    --nos: #8A847A; --nos-tint: #2C2924; --warn-bg: #3A2D14; --warn: #F0C26E; --warn2: #E3C48E; --warn-line: #B98322; --error: #FF8F85;
+    --nos: #9C84D6; --nos-tint: #2A2140; --nos-ink: #CDBFF2; --warn-bg: #3A2D14; --warn: #F0C26E; --warn2: #E3C48E; --warn-line: #B98322; --error: #FF8F85;
   }
 }
 * { box-sizing: border-box; }
@@ -66,7 +66,7 @@ h2 { margin: 0; }
 .day { display: flex; align-items: center; gap: 12px; background: var(--card); border: 0; border-radius: 18px; padding: 10px 12px; text-align: left; width: 100%; }
 .day.t-yayos { background: var(--yayos-tint); color: var(--yayos-ink); }
 .day.t-avis { background: var(--avis-tint); color: var(--avis-ink); }
-.day.t-nosotros { background: var(--nos-tint); color: var(--ink2); }
+.day.t-nosotros { background: var(--nos-tint); color: var(--nos-ink); }
 .day.t-yayos .pill.yayos-tint, .day.t-avis .pill.avis-tint, .day.t-nosotros .pill.free { background: transparent; padding-left: 0; }
 .day.t-yayos .split .pill.free, .day.t-avis .split .pill.free { background: color-mix(in srgb, var(--card) 70%, transparent); padding-left: 8px; }
 .day.t-yayos .split .pill.yayos-tint, .day.t-avis .split .pill.avis-tint { padding-left: 0; }
@@ -80,7 +80,7 @@ h2 { margin: 0; }
 .slot { flex: 1; min-width: 0; }
 .pill { display: flex; align-items: center; gap: 8px; border-radius: 12px; padding: 7px 10px; font-size: 13px; min-width: 0; }
 .pill b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.none-pill { background: var(--warn-bg); color: var(--warn); } .free { background: var(--soft); color: var(--ink2); }
+.none-pill { background: var(--warn-bg); color: var(--warn); } .free { background: var(--nos-tint); color: var(--nos-ink); }
 .split { display: flex; gap: 6px; } .split .pill { flex: 1; padding: 7px 8px; font-size: 12px; gap: 6px; }
 
 /* Botones */
@@ -168,20 +168,18 @@ h2 { margin: 0; }
 
 /* Yayos y avis: hoy en grande y la semana en tarjetas de color */
 .hero { border-radius: 26px; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
-.hero.free { background: var(--soft); color: var(--ink2); }
+.hero.free { background: var(--nos-tint); color: var(--nos-ink); }
 .hero-tag { font-size: 12px; font-weight: 800; letter-spacing: .7px; text-transform: uppercase; opacity: .8; }
 .hero-big { font-size: 26px; font-weight: 800; line-height: 1.15; letter-spacing: -.4px; }
 .hero-sub { font-size: 14px; font-weight: 600; opacity: .85; }
-.kids { display: inline-flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
-.kid { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; }
-.kid-av { width: 30px; height: 30px; border-radius: 50%; background: var(--card); color: var(--ink); display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; flex: none; }
-.kids.big .kid { font-size: 22px; } .kids.big .kid-av { width: 52px; height: 52px; font-size: 22px; }
-.day.ro { cursor: default; }
 .day.m-yayos { background: var(--yayos); color: #fff; } .day.m-avis { background: var(--avis); color: #fff; }
 .day.m-yayos .date, .day.m-avis .date { color: #fff; }
 .day.today.m-yayos .date, .day.today.m-avis .date { background: rgba(255,255,255,.25); color: #fff; }
 .day.m-yayos .pill, .day.m-avis .pill { background: transparent; color: #fff; padding-left: 0; }
-.day.m-yayos .avatar, .day.m-avis .avatar { background: #fff; color: var(--ink); }
+.day.m-yayos .avatar, .day.m-avis .avatar { background: #fff; color: #1C1B1A; }
 .day.m-yayos .split .pill.free, .day.m-avis .split .pill.free { background: rgba(255,255,255,.22); padding-left: 8px; }
 .day.m-yayos .split .pill.free .avatar, .day.m-avis .split .pill.free .avatar { background: rgba(255,255,255,.6); }
 .day.plain { background: var(--card); }
+.split.stack { flex-direction: column; gap: 4px; } .split.stack .pill { flex: none; font-size: 13px; padding: 6px 10px; }
+.day.m-yayos .split.stack .pill.free, .day.m-avis .split.stack .pill.free { padding-left: 8px; }
+.day.ro .split.stack .pill:first-child { padding-left: 0; background: transparent; }
