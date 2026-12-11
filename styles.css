@@ -182,4 +182,12 @@ h2 { margin: 0; }
 .hola { font-weight: 600; color: var(--muted); }
 .hello .h1 { font-size: 24px; white-space: nowrap; }
 .day.ro .split .pill:first-child { flex: 1; } .day.ro .split .pill:last-child { flex: none; }
-.ptxt { min-width: 0; font-size: 13px; }
+.ptxt { min-width: 0; }
+/* Yayos y avis: letra algo más grande en las tarjetas */
+.day.ro { padding: 12px 12px; }
+.day.ro .pill { font-size: 15px; padding: 9px 8px; gap: 8px; }
+.day.ro .split .pill { font-size: 13.5px; padding: 9px 8px; gap: 6px; }
+.day.ro .avatar.sm { width: 26px; height: 26px; font-size: 12px; }
+.day.ro .dnum { font-size: 21px; }
+.day.ro .split .pill { font-size: 13px; padding: 8px 6px; gap: 5px; }
+.day.ro .split .avatar.sm { width: 22px; height: 22px; font-size: 11px; }
