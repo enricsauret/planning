@@ -91,9 +91,9 @@ function GDay({ day, plan, role, isToday }: { day: string; plan?: DayPlan; role:
         {!plan || !who ? (
           <span class="pill none-pill"><span class="avatar sm grey-bg">?</span><b>Sin planificar</b></span>
         ) : who === "nosotros" ? (
-          <span class="pill free"><span class="avatar sm nosotros-bg">P</span><b>Padres</b><span class="small">- Recogen a los dos</span></span>
+          <span class="pill free"><span class="avatar sm nosotros-bg">P</span><span class="ptxt"><b>Padres</b> - Recogen a los dos</span></span>
         ) : plan.kids === "both" ? (
-          <span class={`pill ${who}-tint`}><span class={`avatar sm ${who}-bg`}>{COUPLE[who].ini}</span><b>{whoName(who, role)}</b><span class="small">- {whatText(plan, mine)}</span></span>
+          <span class={`pill ${who}-tint`}><span class={`avatar sm ${who}-bg`}>{COUPLE[who].ini}</span><span class="ptxt"><b>{whoName(who, role)}</b> - {whatText(plan, mine)}</span></span>
         ) : (
           <span class="split">
             <span class={`pill ${who}-tint`}><span class={`avatar sm ${who}-bg`}>{COUPLE[who].ini}</span><b>{whoName(who, role)} - {KIDS[plan.kids]}</b></span>
