@@ -1,0 +1,21 @@
+// Llamadas al servidor (/api/*). La sesión va en una cookie que pone el servidor.
+export class ApiError extends Error {
+  constructor(public status: number, public code: string) { super(code); }
+}
+
+async function call<T>(path: string, init?: RequestInit): Promise<T> {
+  let res: Response;
+  try {
+    res = await fetch(path, { credentials: "same-origin", ...init });
+  } catch {
+    throw new ApiError(0, "offline");
+  }
+  let data: unknown = null;
+  try { data = await res.json(); } catch { /* sin cuerpo */ }
+  if (!res.ok) throw new ApiError(res.status, (data as { error?: string } | null)?.error || "server");
+  return data as T;
+}
+
+export const get = <T>(path: string) => call<T>(path);
+export const post = <T>(path: string, payload: unknown = {}) =>
+  call<T>(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });

@@ -1,0 +1,21 @@
+{
+  "name": "planning",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p . && node build.mjs",
+    "typecheck": "tsc -p .",
+    "dev": "node build.mjs --dev && npx --yes serve -s dist -l 5173"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "1.2.2",
+    "preact": "^10.29.8",
+    "web-push": "3.6.7"
+  },
+  "devDependencies": {
+    "@fontsource/plus-jakarta-sans": "5.3.1",
+    "esbuild": "0.28.2",
+    "typescript": "^5.9.3"
+  }
+}
