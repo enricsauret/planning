@@ -64,7 +64,7 @@ function App() {
   }
   return (
     <>
-      <Instalar />
+      <Instalar ready={!!me && !locked} />
       {screen}
       {me && <Avisos key={me.id} />}
       {me && locked && (

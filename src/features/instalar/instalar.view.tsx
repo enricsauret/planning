@@ -1,4 +1,4 @@
-// Pestaña «Instalar» que asoma arriba y se despliega con el botón para añadir la app a la pantalla de inicio.
+// Hoja desde abajo «Tenla siempre a mano»: sale cada vez que se abre la web en el móvil (si aún no está instalada).
 import { useEffect, useState } from "preact/hooks";
 import { isIOS, useInstall } from "./instalar.vm.js";
 
@@ -13,41 +13,31 @@ const IOS = [
   "Pulsa <b>Añadir</b>. Aparecerá el icono junto a tus apps.",
 ];
 
-export function Instalar() {
+// `ready`: ya se puede enseñar (la persona ha entrado y no hay pantalla de PIN encima)
+export function Instalar({ ready }: { ready: boolean }) {
   const { visible, install } = useInstall();
-  const [open, setOpen] = useState(false);
+  const [shown, setShown] = useState(false);   // se enseña una vez por apertura
+  const [closed, setClosed] = useState(false);
   const [help, setHelp] = useState(false);
-  const [peek, setPeek] = useState(true);
 
+  // Sale un momento después de entrar, para que no tape la pantalla de golpe
   useEffect(() => {
-    if (!open) return;
-    const esc = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
-    window.addEventListener("keydown", esc);
-    return () => window.removeEventListener("keydown", esc);
-  }, [open]);
+    if (!ready || !visible || shown) return;
+    const t = setTimeout(() => setShown(true), 700);
+    return () => clearTimeout(t);
+  }, [ready, visible, shown]);
 
-  if (!visible) return null;
+  if (!shown || closed || !visible) return null;
   const steps = isIOS ? IOS : ANDROID;
   return (
-    <div class={`drawer${open ? " open" : ""}${peek && !open ? " peek" : ""}`}>
-      <div class="scrim" onClick={() => setOpen(false)} />
-      <aside class="drawer-panel" aria-labelledby="handyTitle">
-        <button class="drawer-tab" aria-expanded={open} onClick={() => { setOpen(true); setPeek(false); }}>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5" /><path d="M12 8.5v7M8.5 12h7" /></svg>
-          <span>Instalar</span>
-          <svg class="chev-d" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" /></svg>
-        </button>
-        <div class="drawer-body" inert={!open}>
-          <div class="drawer-head">
-            <h2 id="handyTitle">Tenla siempre a mano</h2>
-            <button class="drawer-close" aria-label="Cerrar" onClick={() => setOpen(false)}>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
-            </button>
-          </div>
-          <p class="handy-text">Añádela a la pantalla de inicio y la abrirás como una app, sin buscar la dirección.</p>
-          <button class="btn-main" onClick={async () => { if (!(await install())) setHelp(true); else setOpen(false); }}>Añadir a la pantalla de inicio</button>
-          {help && <ol class="install-help">{steps.map((h) => <li key={h} dangerouslySetInnerHTML={{ __html: h }} />)}</ol>}
-        </div>
+    <div class="sheet-wrap" onClick={() => setClosed(true)}>
+      <aside class="sheet" role="dialog" aria-labelledby="handyTitle" onClick={(e) => e.stopPropagation()}>
+        <div class="grip" />
+        <h2 class="sheet-title" id="handyTitle">Tenla siempre a mano</h2>
+        <p class="handy-text">Añádela a la pantalla de inicio y la abrirás como una app, sin buscar la dirección.</p>
+        {help && <ol class="install-help">{steps.map((h) => <li key={h} dangerouslySetInnerHTML={{ __html: h }} />)}</ol>}
+        {!help && <button class="btn-dark" onClick={async () => { if (!(await install())) setHelp(true); else setClosed(true); }}>Añadir a la pantalla de inicio</button>}
+        <button class="btn-text" onClick={() => setClosed(true)}>{help ? "Entendido" : "Ahora no"}</button>
       </aside>
     </div>
   );
