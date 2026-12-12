@@ -9,9 +9,6 @@ const GROUPS: { role: Person["role"]; title: string }[] = [
   { role: "yayos", title: "Yayos" }, { role: "avis", title: "Avis" }, { role: "padres", title: "Padres" },
 ];
 
-// Vibración muy corta al pulsar (si el móvil la permite)
-const tap = () => { try { navigator.vibrate?.(3); } catch { /* nada */ } };
-
 // Cuenta la pulsación en cuanto el dedo toca la tecla (no al soltarlo), para no perder toques rápidos.
 // El clic con detail 0 es el del teclado (Enter o espacio), que también debe funcionar.
 const onTap = (fn: () => void) => ({
@@ -93,10 +90,10 @@ export function Login({ onIn, lockedFor }: { onIn: (p: Person) => void; lockedFo
       </div>
       <p class="msg-error center" role="alert">{error}</p>
       <div class="keypad">
-        {["1", "2", "3", "4", "5", "6", "7", "8", "9"].map((n) => <button key={n} class="key" {...onTap(() => { tap(); press(n); })}>{n}</button>)}
+        {["1", "2", "3", "4", "5", "6", "7", "8", "9"].map((n) => <button key={n} class="key" {...onTap(() => press(n))}>{n}</button>)}
         <button class="key ghost small" onClick={() => setWho(null)}>Volver</button>
-        <button class="key" {...onTap(() => { tap(); press("0"); })}>0</button>
-        <button class="key ghost" aria-label="Borrar" {...onTap(() => { tap(); setPin(pinRef.current.slice(0, -1)); })}><Backspace /></button>
+        <button class="key" {...onTap(() => press("0"))}>0</button>
+        <button class="key ghost" aria-label="Borrar" {...onTap(() => { setPin(pinRef.current.slice(0, -1)); })}><Backspace /></button>
       </div>
       <p class="muted center">¿No te acuerdas? Pídenos el PIN</p>
     </main>
