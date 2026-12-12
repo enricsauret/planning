@@ -10,7 +10,7 @@ const GROUPS: { role: Person["role"]; title: string }[] = [
 ];
 
 // Vibración muy corta al pulsar (si el móvil la permite)
-const tap = () => { try { navigator.vibrate?.(8); } catch { /* nada */ } };
+const tap = () => { try { navigator.vibrate?.(3); } catch { /* nada */ } };
 
 // Cuenta la pulsación en cuanto el dedo toca la tecla (no al soltarlo), para no perder toques rápidos.
 // El clic con detail 0 es el del teclado (Enter o espacio), que también debe funcionar.
