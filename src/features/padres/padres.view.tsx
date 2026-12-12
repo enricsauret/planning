@@ -39,14 +39,14 @@ export function Padres({ start, onWeek, onLogout }: { me: Person; start: string;
             {weekDays(start).map((d) => <DayRow key={d} day={d} plan={week.draft[d]} isToday={d === t} onClick={() => setEditing(d)} />)}
           </div>
 
-          <div class="bottom">
+          <div class="bottom up">
             {week.dirty || (!week.version && hasDraft) ? (
               <>
                 {missing > 0 && <p class="small muted center">{missing === 1 ? "Queda 1 día sin decidir" : `Quedan ${missing} días sin decidir`}</p>}
                 <button class="btn-dark big" disabled={sending} onClick={publish}><Bell />{sending ? "Enviando…" : "Planificar y avisar"}</button>
               </>
             ) : week.version > 0 ? (
-              <div class="btn-done"><Check />Planning enviado</div>
+              <div class="sent"><Check />Planning enviado</div>
             ) : null}
             <button class="btn-text" onClick={onLogout}>Salir</button>
           </div>

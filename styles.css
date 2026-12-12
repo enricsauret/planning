@@ -218,3 +218,7 @@ h2 { margin: 0; }
 .btn-role.avis-bg:active { background: var(--avis-tint); }
 .day .pill.none-pill { background: transparent; padding-left: 0; }
 .lock { position: fixed; inset: 0; z-index: 40; background: var(--bg); overflow-y: auto; }
+
+/* Padres: los botones justo debajo de los días (no pegados al fondo), separados con una línea para no confundirlos con las tarjetas */
+.bottom.up { margin-top: 6px; padding-top: 18px; border-top: 1px solid var(--line); }
+.sent { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; font-weight: 700; font-size: 15px; color: var(--avis-ink); }
