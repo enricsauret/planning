@@ -1,5 +1,5 @@
 // Entrar: primero quién eres y luego tu PIN de 4 números.
-import { useEffect, useState } from "preact/hooks";
+import { useEffect, useRef, useState } from "preact/hooks";
 import { get, post, ApiError } from "../../core/api.js";
 import type { Person } from "../../core/types.js";
 import { initial } from "../../core/family.js";
@@ -12,13 +12,23 @@ const GROUPS: { role: Person["role"]; title: string }[] = [
 // Vibración muy corta al pulsar (si el móvil la permite)
 const tap = () => { try { navigator.vibrate?.(8); } catch { /* nada */ } };
 
+// Cuenta la pulsación en cuanto el dedo toca la tecla (no al soltarlo), para no perder toques rápidos.
+// El clic con detail 0 es el del teclado (Enter o espacio), que también debe funcionar.
+const onTap = (fn: () => void) => ({
+  onPointerDown: (e: PointerEvent) => { e.preventDefault(); fn(); },
+  onClick: (e: MouseEvent) => { if (e.detail === 0) fn(); },
+});
+
 // Con `lockedFor` empieza pidiendo el PIN de esa persona (bloqueo al abrir o tras una hora en segundo plano); «Volver» deja elegir a otra.
 export function Login({ onIn, lockedFor }: { onIn: (p: Person) => void; lockedFor?: Person }) {
   const [people, setPeople] = useState<Person[] | null>(null);
   const [error, setError] = useState("");
   const [who, setWho] = useState<Person | null>(lockedFor ?? null);
-  const [pin, setPin] = useState("");
+  const [pin, setPinState] = useState("");
   const [busy, setBusy] = useState(false);
+  // El PIN también se guarda en una referencia: con toques muy seguidos, la pantalla aún no se ha repintado y se perdería alguno
+  const pinRef = useRef("");
+  const setPin = (v: string) => { pinRef.current = v; setPinState(v); };
 
   useEffect(() => {
     get<{ people: Person[] }>("/api/auth?a=people").then((j) => setPeople(j.people)).catch(() => setError("No se puede conectar. Prueba otra vez en un rato."));
@@ -40,9 +50,9 @@ export function Login({ onIn, lockedFor }: { onIn: (p: Person) => void; lockedFo
   }
 
   function press(n: string) {
-    if (busy || pin.length >= 4) return;
+    if (busy || pinRef.current.length >= 4) return;
     setError("");
-    const next = pin + n;
+    const next = pinRef.current + n;
     setPin(next);
     if (next.length === 4) tryPin(next);
   }
@@ -83,10 +93,10 @@ export function Login({ onIn, lockedFor }: { onIn: (p: Person) => void; lockedFo
       </div>
       <p class="msg-error center" role="alert">{error}</p>
       <div class="keypad">
-        {["1", "2", "3", "4", "5", "6", "7", "8", "9"].map((n) => <button key={n} class="key" onClick={() => { tap(); press(n); }}>{n}</button>)}
+        {["1", "2", "3", "4", "5", "6", "7", "8", "9"].map((n) => <button key={n} class="key" {...onTap(() => { tap(); press(n); })}>{n}</button>)}
         <button class="key ghost small" onClick={() => setWho(null)}>Volver</button>
-        <button class="key" onClick={() => { tap(); press("0"); }}>0</button>
-        <button class="key ghost" aria-label="Borrar" onClick={() => { tap(); setPin(pin.slice(0, -1)); }}><Backspace /></button>
+        <button class="key" {...onTap(() => { tap(); press("0"); })}>0</button>
+        <button class="key ghost" aria-label="Borrar" {...onTap(() => { tap(); setPin(pinRef.current.slice(0, -1)); })}><Backspace /></button>
       </div>
       <p class="muted center">¿No te acuerdas? Pídenos el PIN</p>
     </main>

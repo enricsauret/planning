@@ -4,7 +4,6 @@ import { useEffect, useState } from "preact/hooks";
 import { get, post } from "./core/api.js";
 import type { Person } from "./core/types.js";
 import { defaultWeek, isMonday } from "./core/dates.js";
-import { disablePush } from "./core/push.js";
 import { Login } from "./features/login/login.view.js";
 import { Padres } from "./features/padres/padres.view.js";
 import { Abuelos } from "./features/abuelos/abuelos.view.js";
@@ -48,7 +47,6 @@ function App() {
   }
 
   async function logout() {
-    await disablePush();
     await post("/api/auth?a=logout").catch(() => {});
     setMe(null);
   }
