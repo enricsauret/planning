@@ -81,11 +81,9 @@ h2 { margin: 0; }
 
 /* Botones */
 .bottom { margin-top: auto; display: flex; flex-direction: column; gap: 8px; padding-top: 8px; }
-.btn-dark, .btn-line, .btn-done, .btn-role { width: 100%; min-height: 54px; border-radius: 28px; border: 0; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 0 18px; }
+.btn-dark, .btn-role { width: 100%; min-height: 54px; border-radius: 28px; border: 0; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 0 18px; }
 .btn-dark { background: var(--ink); color: var(--bg); }
-.btn-line, .btn-done { background: var(--avis-tint); color: var(--avis-ink); border: 2px solid var(--avis); }
 .btn-role { min-height: 64px; font-size: 18px; font-weight: 800; }
-.btn-done.big { min-height: 64px; font-size: 17px; }
 .btn-text { background: none; border: 0; font-weight: 700; color: var(--muted); padding: 12px; min-height: 44px; }
 
 /* Hojas desde abajo */
@@ -210,7 +208,6 @@ h2 { margin: 0; }
   .day.ro:not(.edit).t-avis, .hero.avis-tint { background: color-mix(in srgb, var(--avis) 27%, var(--bg)); }
   .day.ro:not(.edit).t-nosotros, .hero.nosotros-hero { background: color-mix(in srgb, var(--nos) 27%, var(--bg)); }
 }
-.btn-done.yayos { background: var(--yayos-tint); color: var(--yayos-ink); border-color: var(--yayos); }
 /* «Visto» sin pulsar: solo borde; al pulsar se rellena */
 .btn-role.yayos-bg { background: transparent; color: var(--yayos-ink); border: 2px solid var(--yayos); }
 .btn-role.avis-bg { background: transparent; color: var(--avis-ink); border: 2px solid var(--avis); }
@@ -223,3 +220,4 @@ h2 { margin: 0; }
 .bottom.up { margin-top: 6px; padding-top: 18px; border-top: 2px solid var(--line); }
 .sent { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; font-weight: 700; font-size: 15px; color: var(--avis-ink); }
 .key { touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.sent.yayos { color: var(--yayos-ink); }

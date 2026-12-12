@@ -51,9 +51,9 @@ export function Abuelos({ me, start, onWeek }: { me: Person; start: string; onWe
         </div>
       )}
 
-      <div class="bottom">
+      <div class="bottom up">
         {pub && week && (week.seenByMe ? (
-          <div class={`btn-done big ${role}`}><Check size={22} />Visto - Ya lo saben</div>
+          <div class={`sent ${role}`}><Check />Visto - Ya lo saben</div>
         ) : (
           <button class={`btn-role big ${role}-bg`} disabled={busy} onClick={markSeen}><Check size={22} />Visto, cuenta conmigo</button>
         ))}
