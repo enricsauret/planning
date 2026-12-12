@@ -8,7 +8,7 @@ import { Bell, Check, Pencil } from "../../ui/icons.js";
 import { usePadres } from "./padres.vm.js";
 
 export function Padres({ start, onWeek, onLogout }: { me: Person; start: string; onWeek: (s: string) => void; onLogout: () => void }) {
-  const { week, error, sending, saveDay, publish, nudge } = usePadres(start);
+  const { week, error, sending, saveDay, publish } = usePadres(start);
   const [editing, setEditing] = useState<string | null>(null);
   const t = today();
 
@@ -30,7 +30,7 @@ export function Padres({ start, onWeek, onLogout }: { me: Person; start: string;
               </div>
             </div>
           ) : week.version > 0 ? (
-            <SeenCard week={week} onNudge={nudge} />
+            <SeenCard week={week} />
           ) : (
             <div class="card muted small">Toca un día para decidir quién va. Cuando acabes, pulsa «Planificar y avisar».</div>
           )}
@@ -60,49 +60,22 @@ export function Padres({ start, onWeek, onLogout }: { me: Person; start: string;
   );
 }
 
-function SeenCard({ week, onNudge }: { week: { seen: SeenRow[] }; onNudge: (id?: number) => Promise<number> }) {
-  const [busy, setBusy] = useState(false);
-  const [note, setNote] = useState("");
+function SeenCard({ week }: { week: { seen: SeenRow[] } }) {
   const ok = week.seen.filter((s) => s.ok).length;
   const missing = week.seen.filter((s) => !s.ok);
-  const canNudge = missing.filter((s) => s.push && !s.wait);
-
-  async function nudge(id?: number) {
-    setBusy(true); setNote("");
-    const sent = await onNudge(id);
-    setNote(sent > 0 ? "Aviso enviado" : "No se ha podido avisar a nadie");
-    setBusy(false);
-  }
-
   return (
-    <div class="card">
-      <div class="row between">
-        <div>
-          <div class="strong">Lo han visto {ok} de {week.seen.length}</div>
-          <div class="small muted">{missing.length ? `Falta ${joinNames(missing.map((m) => m.name))}` : "Todos lo han visto"}</div>
-        </div>
-        <div class="faces">
-          {week.seen.map((s) => (
-            <span key={s.id} class={`face ${s.role}-bg${s.ok ? "" : " off"}`} title={s.name}>
-              {initial(s.name)}{s.ok && <span class="tick"><Check size={9} /></span>}
-            </span>
-          ))}
-        </div>
+    <div class="card row between">
+      <div>
+        <div class="strong">Lo han visto {ok} de {week.seen.length}</div>
+        <div class="small muted">{missing.length ? `Falta ${joinNames(missing.map((m) => m.name))}` : "Todos lo han visto"}</div>
       </div>
-      {missing.length > 0 && (
-        <div class="nudges">
-          {missing.map((m) => (
-            <div class="nudge-row" key={m.id}>
-              <span class="strong">{m.name}</span>
-              <button class="pill-btn" disabled={busy || !m.push || m.wait} onClick={() => nudge(m.id)}>
-                <Bell />{!m.push ? "Sin avisos" : m.wait ? "Avisado" : "Avisar"}
-              </button>
-            </div>
-          ))}
-          {canNudge.length > 1 && <button class="btn-line" disabled={busy} onClick={() => nudge()}><Bell />Avisar a los que faltan</button>}
-          {note && <p class="small muted center">{note}</p>}
-        </div>
-      )}
+      <div class="faces">
+        {week.seen.map((s) => (
+          <span key={s.id} class={`face ${s.role}-bg${s.ok ? "" : " off"}`} title={s.name}>
+            {initial(s.name)}{s.ok && <span class="tick"><Check size={9} /></span>}
+          </span>
+        ))}
+      </div>
     </div>
   );
 }

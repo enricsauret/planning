@@ -3,7 +3,6 @@
 //   POST /api/plan?a=day      {day, who, kids}   (padres) guarda un día, sin avisar
 //   POST /api/plan?a=publish  {start}            (padres) envía la semana y avisa a yayos y avis
 //   POST /api/plan?a=seen     {start}            (yayos y avis) «Visto»
-//   POST /api/plan?a=nudge    {start, id?}       (padres) avisa a quien aún no ha dado el «Visto» (a uno o a todos)
 import {
   db, send, fail, body, sameOrigin, me, isDate, weekday, weekDays, weekLabel, dayName, kidsText, notify, GRANDS,
 } from "./_lib.js";
@@ -47,9 +46,7 @@ export default async function handler(req, res) {
       if (isParent) {
         const d = normalize(await draft(start), start);
         const people = await sql`
-          select p.id, p.name, p.role, (s.version is not null and s.version = ${version}) as ok,
-                 exists (select 1 from push_subs x where x.person_id = p.id) as push,
-                 (p.nudged_at is not null and p.nudged_at > now() - interval '2 hours') as wait
+          select p.id, p.name, p.role, (s.version is not null and s.version = ${version}) as ok
           from people p left join seen s on s.person_id = p.id and s.week_start = ${start}
           where p.role in ('yayos', 'avis') order by case p.role when 'yayos' then 1 else 2 end, p.id`;
         return send(res, 200, { start, version, draft: d, published, dirty: !same(d, normalize(published, start)), seen: people });
@@ -108,33 +105,6 @@ export default async function handler(req, res) {
         insert into seen (week_start, person_id, version, seen_at) values (${start}, ${who.id}, ${w.version}, now())
         on conflict (week_start, person_id) do update set version = excluded.version, seen_at = now()`;
       return send(res, 200, { ok: true });
-    }
-
-    if (a === "nudge") {
-      if (!isParent) return fail(res, 403, "forbidden");
-      const { start, id } = b;
-      if (!isDate(start) || weekday(start) !== 0) return fail(res, 400, "bad_week");
-      const [w] = await sql`select version from weeks where week_start = ${start}`;
-      if (!w || !w.version) return fail(res, 400, "not_published");
-      const only = Number.isInteger(id) ? id : null;
-      const rows = await sql`
-        select p.id, p.name,
-               exists (select 1 from push_subs x where x.person_id = p.id) as push,
-               (p.nudged_at is not null and p.nudged_at > now() - interval '2 hours') as wait
-        from people p left join seen s on s.person_id = p.id and s.week_start = ${start}
-        where p.role in ('yayos', 'avis') and s.version is distinct from ${w.version}
-          and (${only}::int is null or p.id = ${only}::int)`;
-      const ids = rows.filter((r) => r.push && !r.wait).map((r) => r.id);
-      if (!ids.length) return send(res, 200, { ok: true, sent: 0 });
-      const label = weekLabel(start);
-      const sent = await notify(ids, () => ({
-        title: "Falta tu «Visto»",
-        body: `Mira el planning de la semana ${label} y dale a «Visto».`,
-        url: `/?w=${start}`,
-        tag: `nudge-${start}`,
-      }));
-      await sql`update people set nudged_at = now() where id = any(${ids})`;
-      return send(res, 200, { ok: true, sent });
     }
 
     return fail(res, 404, "unknown");

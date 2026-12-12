@@ -13,9 +13,6 @@ create table if not exists people (
   locked_until timestamptz             -- bloqueo tras 5 fallos
 );
 
--- Último «avisar para que mire el planning» que se le ha mandado (para no insistir seguido)
-alter table people add column if not exists nudged_at timestamptz;
-
 -- Sesiones abiertas (el móvil guarda el token en una cookie; aquí solo su huella)
 create table if not exists sessions (
   token_hash text primary key,
