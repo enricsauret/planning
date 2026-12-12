@@ -81,9 +81,9 @@ h2 { margin: 0; }
 
 /* Botones */
 .bottom { margin-top: auto; display: flex; flex-direction: column; gap: 8px; padding-top: 8px; }
-.btn-dark, .btn-role { width: 100%; min-height: 54px; border-radius: 28px; border: 0; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 0 18px; }
+.btn-dark { width: 100%; min-height: 54px; border-radius: 28px; border: 0; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 0 18px; }
 .btn-dark { background: var(--ink); color: var(--bg); }
-.btn-role { min-height: 64px; font-size: 18px; font-weight: 800; }
+.btn-dark.big { min-height: 64px; font-size: 18px; font-weight: 800; }
 .btn-text { background: none; border: 0; font-weight: 700; color: var(--muted); padding: 12px; min-height: 44px; }
 
 /* Hojas desde abajo */
@@ -180,12 +180,12 @@ h2 { margin: 0; }
 .day.ro.edit { cursor: pointer; }
 
 /* Efecto al pulsar */
-.key, .who-btn, .round, .btn-dark, .btn-main, .btn-role, .pill-btn, .choice, .option, .day.edit { transition: transform .08s ease, background-color .12s ease, opacity .12s ease; }
+.key, .who-btn, .round, .btn-dark, .btn-main, .pill-btn, .choice, .option, .day.edit { transition: transform .08s ease, background-color .12s ease, opacity .12s ease; }
 .key:active { transform: scale(.9); background: var(--line); }
 .key.ghost:active { background: var(--soft); }
 .who-btn:active, .choice:active, .option:active { transform: scale(.97); background: var(--soft); }
 .round:active, .pill-btn:active { transform: scale(.92); }
-.btn-dark:active, .btn-main:active, .btn-role:active { transform: scale(.98); opacity: .85; }
+.btn-dark:active, .btn-main:active { transform: scale(.98); opacity: .85; }
 .day.edit:active { transform: scale(.985); opacity: .85; }
 @media (prefers-reduced-motion: reduce) { .key:active, .who-btn:active, .round:active, .day.edit:active { transform: none; } }
 .day.ro .date { width: 34px; }
@@ -208,11 +208,6 @@ h2 { margin: 0; }
   .day.ro:not(.edit).t-avis, .hero.avis-tint { background: color-mix(in srgb, var(--avis) 27%, var(--bg)); }
   .day.ro:not(.edit).t-nosotros, .hero.nosotros-hero { background: color-mix(in srgb, var(--nos) 27%, var(--bg)); }
 }
-/* «Visto» sin pulsar: solo borde; al pulsar se rellena */
-.btn-role.yayos-bg { background: transparent; color: var(--yayos-ink); border: 2px solid var(--yayos); }
-.btn-role.avis-bg { background: transparent; color: var(--avis-ink); border: 2px solid var(--avis); }
-.btn-role.yayos-bg:active { background: var(--yayos-tint); }
-.btn-role.avis-bg:active { background: var(--avis-tint); }
 .day .pill.none-pill { background: transparent; padding-left: 0; }
 .lock { position: fixed; inset: 0; z-index: 40; background: var(--bg); overflow-y: auto; }
 
