@@ -13,7 +13,6 @@ export function Padres({ start, onWeek, onLogout }: { me: Person; start: string;
   const t = today();
 
   const hasDraft = !!week && Object.keys(week.draft).length > 0;
-  const missing = week ? weekDays(start).filter((d) => !week.draft[d]).length : 0;
 
   return (
     <main class="screen">
@@ -42,7 +41,6 @@ export function Padres({ start, onWeek, onLogout }: { me: Person; start: string;
           <div class="bottom up">
             {week.dirty || (!week.version && hasDraft) ? (
               <>
-                {missing > 0 && <p class="small muted center">{missing === 1 ? "Queda 1 día sin decidir" : `Quedan ${missing} días sin decidir`}</p>}
                 <button class="btn-dark big" disabled={sending} onClick={publish}><Bell />{sending ? "Enviando…" : "Planificar y avisar"}</button>
               </>
             ) : week.version > 0 ? (
