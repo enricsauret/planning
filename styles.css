@@ -42,7 +42,7 @@ h2 { margin: 0; }
 
 /* Colores de cada pareja */
 .yayos-bg { background: var(--yayos); color: #fff; } .avis-bg { background: var(--avis); color: #fff; }
-.nosotros-bg { background: var(--nos); color: #fff; } .grey-bg { background: #B5AEA2; color: #fff; }
+.padres-bg, .nosotros-bg { background: var(--nos); color: #fff; } .grey-bg { background: #B5AEA2; color: #fff; }
 .yayos-tint { background: var(--yayos-tint); color: var(--yayos-ink); } .avis-tint { background: var(--avis-tint); color: var(--avis-ink); }
 
 .avatar { width: 36px; height: 36px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; flex: none; }
